@@ -1,0 +1,23 @@
+{% extends 'user/User.html' %}
+{% block content %}
+<div class="container mx-auto py-8">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-800 mb-4">Theo dõi vận chuyển</h2>
+        {% if order.LichSuVanChuyen %}
+        <div class="space-y-4">
+            {% for history in order.LichSuVanChuyen %}
+            <div class="border-l-4 border-blue-500 pl-4 py-1">
+                <p class="font-semibold text-slate-800">{{ history.TrangThai }}</p>
+                <p class="text-sm text-slate-500">{{ history.ThoiGianText }} - {{ history.DiaDiem }}</p>
+                {% if history.GhiChu %}
+                <p class="text-sm text-slate-600 mt-1">{{ history.GhiChu }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-slate-500">Chưa có lịch sử vận chuyển.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

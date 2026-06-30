@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tất cả sản phẩm - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/material-symbols@latest/outlined.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('user.home') }}" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-600 text-3xl">architecture</span>
+                    <h1 class="text-xl font-black tracking-tighter text-slate-900">WEBGIAYDA</h1>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.home') }}">Trang chủ</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.gioi_thieu') }}">Giới thiệu</a>
+                    <a class="text-sm font-semibold text-blue-600" href="{{ url_for('user.tat_ca_san_pham') }}">Sản phẩm</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.tin_tuc') }}">Tin tức</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.lien_he') }}">Liên hệ</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a class="p-2 hover:bg-slate-100 rounded-full transition-colors relative" href="{{ url_for('user.gio_hang') }}">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        {% if cart_badge_count > 0 %}
+                        <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] leading-[18px] text-center font-bold">{{ cart_badge_count if cart_badge_count < 100 else '99+' }}</span>
+                        {% endif %}
+                    </a>
+                    {% if khachhang %}
+                    <details class="relative">
+                        <summary class="list-none px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">account_circle</span>
+                            <span>{{ khachhang.HoTen if khachhang.HoTen else khachhang.Email }}</span>
+                            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                        </summary>
+                        <div class="absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50">
+                            <a class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50" href="{{ url_for('user.thong_tin') }}">Thông tin tài khoản</a>
+                            <a class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50" href="{{ url_for('user.don_hang_cua_toi') }}">Đơn hàng của tôi</a>
+                            <a class="block px-4 py-2 text-sm text-rose-600 hover:bg-rose-50" href="{{ url_for('user.logout') }}">Đăng xuất</a>
+                        </div>
+                    </details>
+                    {% else %}
+                    <a class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.login') }}">
+                        Đăng nhập
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                    <h1 class="text-4xl font-black text-slate-800">Tất cả sản phẩm</h1>
+                    <p class="text-slate-500 mt-2">Hiển thị {{ total_items }} sản phẩm đang hoạt động</p>
+                </div>
+                <a href="{{ url_for('user.home') }}" class="ui-back-link">
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Quay lại trang chủ
+                </a>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm">
+                <form method="GET" action="{{ url_for('user.tat_ca_san_pham') }}" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div class="md:col-span-5">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Từ khóa</label>
+                        <input
+                            type="text"
+                            name="q"
+                            value="{{ filter_data.keyword if filter_data else '' }}"
+                            placeholder="Tên sản phẩm, danh mục..."
+                            class="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-300"
+                        >
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Loại giày</label>
+                        <select name="danh_muc" class="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white">
+                            <option value="0">Tất cả loại giày</option>
+                            {% for dm in categories_filter %}
+                            <option value="{{ dm.DanhMucID }}" {% if filter_data and filter_data.danhmuc_id == dm.DanhMucID %}selected{% endif %}>{{ dm.TenDanhMuc }} ({{ dm.SoSanPham }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Sắp xếp</label>
+                        <select name="sort" class="w-full px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-300 bg-white">
+                            <option value="newest" {% if not filter_data or filter_data.sort_by == 'newest' %}selected{% endif %}>Mới nhất</option>
+                            <option value="price_asc" {% if filter_data and filter_data.sort_by == 'price_asc' %}selected{% endif %}>Giá tăng dần</option>
+                            <option value="price_desc" {% if filter_data and filter_data.sort_by == 'price_desc' %}selected{% endif %}>Giá giảm dần</option>
+                            <option value="name_asc" {% if filter_data and filter_data.sort_by == 'name_asc' %}selected{% endif %}>Tên A-Z</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2 flex gap-2">
+                        <button type="submit" class="ui-btn-primary w-full">Lọc</button>
+                        {% if filter_data and (filter_data.keyword or filter_data.danhmuc_id > 0 or filter_data.sort_by != 'newest') %}
+                        <a href="{{ url_for('user.tat_ca_san_pham') }}" class="ui-btn-secondary">Bỏ lọc</a>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+
+            {% if products %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for sp in products %}
+                <div class="group ui-card-hover ui-reveal bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 {% if sp.HetHang %}opacity-75{% endif %}">
+                    <div class="relative aspect-square overflow-hidden bg-slate-100">
+                        <img alt="{{ sp.TenSanPham }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500 {% if sp.HetHang %}filter grayscale{% endif %}" src="{{ sp.UrlAnh }}"/>
+                        {% if sp.PhanTramGiam > 0 %}
+                        <div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">-{{ sp.PhanTramGiam }}%</div>
+                        {% endif %}
+                        <form action="{{ url_for('user.toggle_yeu_thich', sanpham_id=sp.SanPhamID) }}" method="POST" class="absolute top-4 right-4">
+                            <button class="bg-white/90 p-2 rounded-full shadow-lg hover:bg-white transition-colors" type="submit" title="{% if sp.IsYeuThich %}Bỏ yêu thích{% else %}Thêm yêu thích{% endif %}">
+                                <span class="material-symbols-outlined {% if sp.IsYeuThich %}text-red-500{% else %}text-slate-500{% endif %}">{% if sp.IsYeuThich %}favorite{% else %}favorite_border{% endif %}</span>
+                            </button>
+                        </form>
+                        {% if sp.HetHang %}
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <span class="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-xl font-bold border border-white/30">HẾT HÀNG</span>
+                        </div>
+                        {% endif %}
+                        <a class="absolute bottom-4 right-4 bg-white/90 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity" href="{{ url_for('user.them_vao_gio_hang', sanpham_id=sp.SanPhamID) }}">
+                            <span class="material-symbols-outlined text-blue-600">add_shopping_cart</span>
+                        </a>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">{{ sp.TenDanhMuc }}</p>
+                        <h5 class="text-lg font-bold mt-1 group-hover:text-blue-600 transition-colors">{{ sp.TenSanPham }}</h5>
+                        <div class="flex items-center gap-3 mt-3">
+                            <span class="text-xl font-bold text-slate-900">{{ sp.GiaSauGiamText }}</span>
+                            {% if sp.GiaSauGiam < sp.Gia %}
+                            <span class="text-sm text-slate-400 line-through">{{ sp.GiaText }}</span>
+                            {% endif %}
+                        </div>
+                        <a class="ui-btn-primary mt-4 w-full" href="{{ url_for('user.xem_san_pham', sanpham_id=sp.SanPhamID) }}">Xem sản phẩm</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if total_pages > 1 %}
+            <div class="mt-12 flex items-center justify-center gap-3 flex-wrap">
+                {% if current_page > 1 %}
+                <a href="{{ url_for('user.tat_ca_san_pham', page=current_page-1, q=(filter_data.keyword if filter_data else ''), danh_muc=(filter_data.danhmuc_id if filter_data else 0), sort=(filter_data.sort_by if filter_data else 'newest')) }}" class="ui-btn-secondary">
+                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                    Trang trước
+                </a>
+                {% endif %}
+
+                <span class="ui-btn-primary pointer-events-none">{{ current_page }}</span>
+
+                {% if current_page < total_pages %}
+                <a href="{{ url_for('user.tat_ca_san_pham', page=current_page+1, q=(filter_data.keyword if filter_data else ''), danh_muc=(filter_data.danhmuc_id if filter_data else 0), sort=(filter_data.sort_by if filter_data else 'newest')) }}" class="ui-btn-secondary">Trang sau →</a>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% else %}
+            <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
+                <h2 class="text-2xl font-bold text-slate-800">Không có sản phẩm nào</h2>
+                <p class="text-slate-500 mt-2">Hiện chưa có sản phẩm nào đang hoạt động.</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+    {% include 'user/_footer.html' %}
+</body>
+</html>

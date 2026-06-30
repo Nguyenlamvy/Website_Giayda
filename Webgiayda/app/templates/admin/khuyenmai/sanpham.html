@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gán sản phẩm khuyến mãi - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2d9feb',
+                        'background-light': '#f8fafc'
+                    },
+                    fontFamily: {
+                        display: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="bg-background-light font-display text-slate-900 min-h-screen">
+<div class="flex min-h-screen">
+    <aside class="sidebar-glass w-72 flex-shrink-0 h-screen sticky top-0 flex flex-col z-40">
+        <div class="p-8">
+            <div class="flex items-center gap-3">
+                <div class="size-10 bg-primary flex items-center justify-center rounded-xl shadow-lg shadow-primary/30">
+                    <span class="material-symbols-outlined text-white">architecture</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-slate-800">WEBGIAYDA</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Admin Luxury Suite</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto px-4 pb-8 space-y-1 custom-scrollbar">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-semibold">Bảng điều khiển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/sanpham/danhsach">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-semibold">Quản lý Sản phẩm</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhmuc/danhsach">
+                <span class="material-symbols-outlined">category</span>
+                <span class="text-sm font-semibold">Quản lý Danh mục</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tonkho/danhsach">
+                <span class="material-symbols-outlined">warehouse</span>
+                <span class="text-sm font-semibold">Quản lý Tồn kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/nhapkho/danhsach">
+                <span class="material-symbols-outlined">input</span>
+                <span class="text-sm font-semibold">Quản lý Nhập kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/donhang/danhsach">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-semibold">Quản lý Đơn hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khachhang/danhsach">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-semibold">Quản lý Khách hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-md shadow-primary/20" href="/admin/khuyenmai/danhsach">
+                <span class="material-symbols-outlined">local_offer</span>
+                <span class="text-sm font-semibold">Quản lý Khuyến mãi</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/vanchuyen/danhsach">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span class="text-sm font-semibold">Quản lý Vận chuyển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhgia/danhsach">
+                <span class="material-symbols-outlined">star_rate</span>
+                <span class="text-sm font-semibold">Quản lý Đánh giá</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tintuc/danhsach">
+                <span class="material-symbols-outlined">newspaper</span>
+                <span class="text-sm font-semibold">Quản lý Tin tức</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/lienhe/danhsach">
+                <span class="material-symbols-outlined">contact_support</span>
+                <span class="text-sm font-semibold">Quản lý Liên hệ</span>
+            </a>
+        </nav>
+
+        <div class="p-6">
+            <div class="w-full rounded-xl bg-slate-100 text-slate-700 px-4 py-3">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                    <span class="text-sm font-semibold truncate">{{ admin_username }}</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-8 bg-[#f6f8fa]">
+        <div class="mb-6 glass-card rounded-2xl p-6">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-800">{{ km.TenKhuyenMai }}</h2>
+                    <div class="flex items-center gap-4 mt-2 text-sm">
+                        <span class="inline-flex items-center gap-1 text-primary font-semibold">
+                            {% if km.LoaiGiam == 'PhanTram' %}
+                                Giảm {{ km.GiaTriGiam }}%
+                            {% else %}
+                                Giảm {{ '{:,.0f}'.format(km.GiaTriGiam) }}đ
+                            {% endif %}
+                        </span>
+                        <span class="text-slate-500">
+                            {{ km.NgayBatDau.strftime('%d/%m/%Y') }} - {{ km.NgayKetThuc.strftime('%d/%m/%Y') }}
+                        </span>
+                    </div>
+                </div>
+                <a href="/admin/khuyenmai/danhsach" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Quay lại
+                </a>
+            </div>
+        </div>
+
+        <!-- Sản phẩm đã áp dụng -->
+        <section class="glass-card rounded-2xl overflow-hidden mb-6">
+            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
+                <h3 class="text-lg font-bold text-slate-800">Sản phẩm đã áp dụng ({{ sp_ap_dung|length }})</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Giá gốc</th>
+                            <th>Giá sau giảm</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sp in sp_ap_dung %}
+                        <tr>
+                            <td class="font-semibold text-slate-700">#{{ sp.SanPhamID }}</td>
+                            <td class="font-semibold text-slate-800">{{ sp.TenSanPham }}</td>
+                            <td class="text-slate-600">{{ sp.TenDanhMuc }}</td>
+                            <td class="font-semibold text-slate-700">{{ '{:,.0f}'.format(sp.Gia) }}đ</td>
+                            <td class="font-semibold text-green-600">
+                                {% if km.LoaiGiam == 'PhanTram' %}
+                                    {{ '{:,.0f}'.format(sp.Gia * (1 - km.GiaTriGiam / 100)) }}đ
+                                {% else %}
+                                    {{ '{:,.0f}'.format(sp.Gia - km.GiaTriGiam) }}đ
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="POST" action="/admin/khuyenmai/xoa-sanpham/{{ sp.LinkID }}" onsubmit="return confirm('Bỏ khuyến mãi cho sản phẩm này?')">
+                                    <button type="submit" class="btn btn-delete">Bỏ khuyến mãi</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% if sp_ap_dung|length == 0 %}
+                        <tr>
+                            <td colspan="6" class="text-center text-slate-500 py-8">Chưa có sản phẩm nào được áp dụng khuyến mãi.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Thêm sản phẩm vào khuyến mãi -->
+        {% if sp_chua_ap_dung|length > 0 %}
+        <section class="glass-card rounded-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
+                <h3 class="text-lg font-bold text-slate-800">Thêm sản phẩm vào khuyến mãi ({{ sp_chua_ap_dung|length }})</h3>
+            </div>
+            <form method="POST">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead>
+                            <tr>
+                                <th class="w-12">
+                                    <input type="checkbox" id="checkAll" class="rounded text-primary focus:ring-primary"
+                                           onchange="document.querySelectorAll('.sp-checkbox').forEach(cb => cb.checked = this.checked)">
+                                </th>
+                                <th>ID</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá gốc</th>
+                                <th>Giá sau giảm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sp in sp_chua_ap_dung %}
+                            <tr>
+                                <td class="text-center">
+                                    <input type="checkbox" name="sanpham_ids[]" value="{{ sp.SanPhamID }}" 
+                                           class="sp-checkbox rounded text-primary focus:ring-primary">
+                                </td>
+                                <td class="font-semibold text-slate-700">#{{ sp.SanPhamID }}</td>
+                                <td class="font-semibold text-slate-800">{{ sp.TenSanPham }}</td>
+                                <td class="text-slate-600">{{ sp.TenDanhMuc }}</td>
+                                <td class="font-semibold text-slate-700">{{ '{:,.0f}'.format(sp.Gia) }}đ</td>
+                                <td class="font-semibold text-green-600">
+                                    {% if km.LoaiGiam == 'PhanTram' %}
+                                        {{ '{:,.0f}'.format(sp.Gia * (1 - km.GiaTriGiam / 100)) }}đ
+                                    {% else %}
+                                        {{ '{:,.0f}'.format(sp.Gia - km.GiaTriGiam) }}đ
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-4 border-t border-slate-200 bg-slate-50">
+                    <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-semibold shadow-md shadow-primary/20 hover:brightness-110 transition-all">
+                        <span class="material-symbols-outlined text-[20px]">add</span>
+                        Gán khuyến mãi cho sản phẩm đã chọn
+                    </button>
+                </div>
+            </form>
+        </section>
+        {% endif %}
+    </main>
+</div>
+</body>
+</html>

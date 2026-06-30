@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if article %}{{ article.TieuDe }}{% else %}Chi tiết tin tức{% endif %} - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/material-symbols@latest/outlined.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 text-slate-800">
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('user.home') }}" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-600 text-3xl">architecture</span>
+                    <h1 class="text-xl font-black tracking-tighter text-slate-900">WEBGIAYDA</h1>
+                </a>
+                <div class="flex items-center gap-4">
+                    <a class="p-2 hover:bg-slate-100 rounded-full transition-colors relative" href="{{ url_for('user.gio_hang') }}">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        {% if cart_badge_count > 0 %}
+                        <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] leading-[18px] text-center font-bold">{{ cart_badge_count if cart_badge_count < 100 else '99+' }}</span>
+                        {% endif %}
+                    </a>
+                    <a class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.tin_tuc') }}">
+                        Danh sách tin tức
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {% if error or not article %}
+        <div class="rounded-2xl bg-white border border-slate-200 p-10 text-center">
+            <h2 class="text-2xl font-bold text-slate-800">Không tìm thấy bài viết</h2>
+            <p class="text-slate-500 mt-2">Bài viết này có thể đã bị ẩn hoặc không tồn tại.</p>
+            <a href="{{ url_for('user.tin_tuc') }}" class="ui-btn-secondary mt-6 gap-2 px-5 py-3">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Quay lại tin tức
+            </a>
+        </div>
+        {% else %}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <article class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <img src="{{ article.HinhAnh }}" alt="{{ article.TieuDe }}" class="w-full aspect-[16/9] object-cover">
+                <div class="p-6 md:p-8">
+                    <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Đăng ngày {{ article.NgayDangText }}</p>
+                    <h1 class="mt-2 text-3xl font-black leading-tight">{{ article.TieuDe }}</h1>
+                    {% if article.TomTat %}
+                    <p class="mt-4 text-slate-600 font-medium">{{ article.TomTat }}</p>
+                    {% endif %}
+                    <div class="mt-6 prose prose-slate max-w-none leading-8 text-slate-700 whitespace-pre-line">{{ article.NoiDung }}</div>
+                </div>
+            </article>
+
+            <aside class="space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                    <h3 class="text-lg font-bold">Tin tức liên quan</h3>
+                </div>
+                {% if related_news %}
+                    {% for tt in related_news %}
+                    <a href="{{ url_for('user.chi_tiet_tin_tuc', tintuc_id=tt.TinTucID) }}" class="block bg-white rounded-2xl border border-slate-200 p-4 hover:shadow-md transition-all">
+                        <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">{{ tt.NgayDangText }}</p>
+                        <h4 class="mt-2 font-bold text-slate-800">{{ tt.TieuDe }}</h4>
+                        <p class="mt-2 text-sm text-slate-600">{{ tt.TomTat }}</p>
+                    </a>
+                    {% endfor %}
+                {% else %}
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 text-sm text-slate-500">Chưa có bài viết liên quan.</div>
+                {% endif %}
+            </aside>
+        </div>
+        {% endif %}
+    </main>
+    {% include 'user/_footer.html' %}
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết khách hàng - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2d9feb',
+                        'background-light': '#f8fafc'
+                    },
+                    fontFamily: {
+                        display: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="bg-background-light font-display text-slate-900 min-h-screen">
+<div class="flex min-h-screen">
+    <aside class="sidebar-glass w-72 flex-shrink-0 h-screen sticky top-0 flex flex-col z-40">
+        <div class="p-8">
+            <div class="flex items-center gap-3">
+                <div class="size-10 bg-primary flex items-center justify-center rounded-xl shadow-lg shadow-primary/30">
+                    <span class="material-symbols-outlined text-white">architecture</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-slate-800">WEBGIAYDA</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Admin Luxury Suite</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto px-4 pb-8 space-y-1 custom-scrollbar">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-semibold">Bảng điều khiển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/sanpham/danhsach">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-semibold">Quản lý Sản phẩm</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhmuc/danhsach">
+                <span class="material-symbols-outlined">category</span>
+                <span class="text-sm font-semibold">Quản lý Danh mục</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tonkho/danhsach">
+                <span class="material-symbols-outlined">warehouse</span>
+                <span class="text-sm font-semibold">Quản lý Tồn kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/nhapkho/danhsach">
+                <span class="material-symbols-outlined">input</span>
+                <span class="text-sm font-semibold">Quản lý Nhập kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/donhang/danhsach">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-semibold">Quản lý Đơn hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-md shadow-primary/20" href="/admin/khachhang/danhsach">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-semibold">Quản lý Khách hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khuyenmai/danhsach">
+                <span class="material-symbols-outlined">local_offer</span>
+                <span class="text-sm font-semibold">Quản lý Khuyến mãi</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/vanchuyen/danhsach">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span class="text-sm font-semibold">Quản lý Vận chuyển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhgia/danhsach">
+                <span class="material-symbols-outlined">star_rate</span>
+                <span class="text-sm font-semibold">Quản lý Đánh giá</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tintuc/danhsach">
+                <span class="material-symbols-outlined">newspaper</span>
+                <span class="text-sm font-semibold">Quản lý Tin tức</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/lienhe/danhsach">
+                <span class="material-symbols-outlined">mail</span>
+                <span class="text-sm font-semibold">Quản lý Liên hệ</span>
+            </a>
+        </nav>
+
+        <div class="p-6">
+            <div class="w-full rounded-xl bg-slate-100 text-slate-700 px-4 py-3">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                    <span class="text-sm font-semibold truncate">{{ admin_username }}</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-8 bg-[#f6f8fa]">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-800 mb-1">Chi tiết khách hàng</h2>
+                <p class="text-slate-500 text-sm">KH-{{ '%04d' % khachhang.KhachHangID }} — {{ khachhang.HoTen }}</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/admin/khachhang/sua/{{ khachhang.KhachHangID }}"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white font-semibold shadow-md shadow-primary/20 hover:brightness-110 transition-all">
+                    <span class="material-symbols-outlined text-[18px]">edit</span>
+                    Sửa thông tin
+                </a>
+                <a href="/admin/khachhang/danhsach"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Quay lại
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left: Customer info -->
+            <div class="lg:col-span-1 space-y-5">
+                <!-- Profile card -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-primary text-3xl">person</span>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-800 text-lg leading-tight">{{ khachhang.HoTen }}</h3>
+                            <p class="text-sm text-slate-500">{{ khachhang.Email }}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-slate-400 text-[18px] mt-0.5">phone</span>
+                            <span class="text-slate-700">{{ khachhang.DienThoai or 'Chưa cập nhật' }}</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-slate-400 text-[18px] mt-0.5">location_on</span>
+                            <span class="text-slate-700">{{ khachhang.DiaChi or 'Chưa cập nhật' }}</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-slate-400 text-[18px] mt-0.5">calendar_today</span>
+                            <span class="text-slate-700">Đăng ký {{ khachhang.NgayDangKy.strftime('%d/%m/%Y') if khachhang.NgayDangKy else 'N/A' }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Membership badge -->
+                    <div class="mt-5 pt-5 border-t border-slate-100">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Hạng thành viên</p>
+                        {% if khachhang.HangThanhVien == 'Kim cương' %}
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-100 text-purple-700 font-bold text-sm">
+                                <span class="material-symbols-outlined text-[16px]">diamond</span> Kim cương
+                            </span>
+                        {% elif khachhang.HangThanhVien == 'VIP' %}
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 text-amber-700 font-bold text-sm">
+                                <span class="material-symbols-outlined text-[16px]">workspace_premium</span> VIP
+                            </span>
+                        {% else %}
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-semibold text-sm">
+                                <span class="material-symbols-outlined text-[16px]">person</span> {{ khachhang.HangThanhVien or 'Thường' }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Status + toggle -->
+                    <div class="mt-4">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Trạng thái tài khoản</p>
+                        <div class="flex items-center justify-between">
+                            {% if khachhang.TrangThai == 1 %}
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-100 text-green-700 font-semibold text-sm">
+                                    <span class="material-symbols-outlined text-[16px]">check_circle</span> Hoạt động
+                                </span>
+                                <form method="POST" action="/admin/khachhang/capnhat-trangthai/{{ khachhang.KhachHangID }}">
+                                    <input type="hidden" name="trangthai" value="0">
+                                    <button type="submit"
+                                            class="text-xs px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-semibold transition-all border border-red-200">
+                                        Khóa
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-100 text-red-700 font-semibold text-sm">
+                                    <span class="material-symbols-outlined text-[16px]">block</span> Đã khóa
+                                </span>
+                                <form method="POST" action="/admin/khachhang/capnhat-trangthai/{{ khachhang.KhachHangID }}">
+                                    <input type="hidden" name="trangthai" value="1">
+                                    <button type="submit"
+                                            class="text-xs px-3 py-1.5 rounded-lg bg-green-50 hover:bg-green-100 text-green-600 font-semibold transition-all border border-green-200">
+                                        Mở khóa
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="glass-card rounded-2xl p-6">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Thống kê đơn hàng</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-slate-600">Tổng số đơn</span>
+                            <span class="font-bold text-slate-800">{{ donhangs | length }}</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-slate-600">Đã giao thành công</span>
+                            <span class="font-bold text-green-600">
+                                {{ donhangs | selectattr('TrangThai', 'equalto', 'Đã giao') | list | length }}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-slate-600">Đã hủy</span>
+                            <span class="font-bold text-red-500">
+                                {{ donhangs | selectattr('TrangThai', 'equalto', 'Đã hủy') | list | length }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Order list -->
+            <div class="lg:col-span-2">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">receipt_long</span>
+                        Lịch sử đơn hàng
+                        <span class="ml-auto text-sm font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">{{ donhangs | length }} đơn</span>
+                    </h3>
+
+                    {% if donhangs %}
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-100">
+                                    <th class="text-left py-3 px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Mã đơn</th>
+                                    <th class="text-left py-3 px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Ngày đặt</th>
+                                    <th class="text-right py-3 px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Tổng tiền</th>
+                                    <th class="text-center py-3 px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Trạng thái</th>
+                                    <th class="py-3 px-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-50">
+                                {% for dh in donhangs %}
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="py-3 px-3 font-mono font-bold text-primary">#{{ '%04d' % dh.DonHangID }}</td>
+                                    <td class="py-3 px-3 text-slate-600">
+                                        {{ dh.NgayDat.strftime('%d/%m/%Y') if dh.NgayDat else 'N/A' }}
+                                    </td>
+                                    <td class="py-3 px-3 text-right font-semibold text-slate-800">
+                                        {{ '{:,.0f}₫'.format(dh.TongTien) if dh.TongTien else '0₫' }}
+                                    </td>
+                                    <td class="py-3 px-3 text-center">
+                                        {% if dh.TrangThai == 'Đã giao' %}
+                                            <span class="inline-block px-2.5 py-1 rounded-lg bg-green-100 text-green-700 text-xs font-semibold">Đã giao</span>
+                                        {% elif dh.TrangThai == 'Đã hủy' %}
+                                            <span class="inline-block px-2.5 py-1 rounded-lg bg-red-100 text-red-600 text-xs font-semibold">Đã hủy</span>
+                                        {% elif dh.TrangThai == 'Đang giao' %}
+                                            <span class="inline-block px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs font-semibold">Đang giao</span>
+                                        {% elif dh.TrangThai == 'Đã xác nhận' %}
+                                            <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-semibold">Đã xác nhận</span>
+                                        {% else %}
+                                            <span class="inline-block px-2.5 py-1 rounded-lg bg-yellow-100 text-yellow-700 text-xs font-semibold">{{ dh.TrangThai or 'N/A' }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="py-3 px-3 text-right">
+                                        <a href="/admin/donhang/chitiet/{{ dh.DonHangID }}"
+                                           class="inline-flex items-center gap-1 text-xs text-primary hover:underline font-semibold">
+                                            <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                                            Xem
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-12 text-slate-400">
+                        <span class="material-symbols-outlined text-5xl mb-3 block">receipt_long</span>
+                        <p class="font-semibold">Khách hàng chưa có đơn hàng nào</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

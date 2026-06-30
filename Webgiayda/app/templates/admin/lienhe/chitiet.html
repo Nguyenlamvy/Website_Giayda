@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết Liên hệ - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2d9feb'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 min-h-screen">
+    <div class="flex">
+        <nav class="w-64 min-h-screen bg-white/80 backdrop-blur-xl border-r border-slate-200 p-6 flex flex-col gap-2 sticky top-0">
+            <div class="mb-8">
+                <div class="flex items-center gap-3">
+<div class="size-10 bg-primary flex items-center justify-center rounded-xl shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-white">architecture</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold tracking-tight text-slate-800">WEBGIAYDA</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Admin Luxury Suite</p>
+</div>
+</div>
+                <p class="text-xs text-slate-500 font-medium mt-1">Admin</p>
+            </div>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-semibold">Bảng điều khiển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/sanpham/danhsach">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-semibold">Quản lý Sản phẩm</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhmuc/danhsach">
+                <span class="material-symbols-outlined">category</span>
+                <span class="text-sm font-semibold">Quản lý Danh mục</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tonkho/danhsach">
+                <span class="material-symbols-outlined">warehouse</span>
+                <span class="text-sm font-semibold">Quản lý Tồn kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/nhapkho/danhsach">
+                <span class="material-symbols-outlined">move_to_inbox</span>
+                <span class="text-sm font-semibold">Quản lý Nhập kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/donhang/danhsach">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-semibold">Quản lý Đơn hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khachhang/danhsach">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-semibold">Quản lý Khách hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khuyenmai/danhsach">
+                <span class="material-symbols-outlined">local_offer</span>
+                <span class="text-sm font-semibold">Quản lý Khuyến mãi</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/vanchuyen/danhsach">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span class="text-sm font-semibold">Quản lý Vận chuyển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhgia/danhsach">
+                <span class="material-symbols-outlined">star_rate</span>
+                <span class="text-sm font-semibold">Quản lý Đánh giá</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tintuc/danhsach">
+                <span class="material-symbols-outlined">newspaper</span>
+                <span class="text-sm font-semibold">Quản lý Tin tức</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-md shadow-primary/20" href="/admin/lienhe/danhsach">
+                <span class="material-symbols-outlined">contact_support</span>
+                <span class="text-sm font-semibold">Quản lý Liên hệ</span>
+            </a>
+        </nav>
+
+        <div class="flex-1 p-8">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-3xl font-black text-slate-800 mb-2">Chi tiết liên hệ</h2>
+                    <p class="text-slate-600">Đọc nội dung và cập nhật trạng thái xử lý</p>
+                </div>
+                <a href="/admin/lienhe/danhsach" class="px-5 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold">Quay lại danh sách</a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="mb-6 space-y-3">
+                        {% for category, message in messages %}
+                            <div class="px-4 py-3 rounded-xl text-sm font-semibold border {% if category == 'success' %}bg-green-50 text-green-700 border-green-200{% else %}bg-red-50 text-red-700 border-red-200{% endif %}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="grid grid-cols-3 gap-6">
+                <div class="col-span-2 bg-white border border-slate-200 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Nội dung liên hệ</h3>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <p class="text-slate-500">Họ tên</p>
+                            <p class="font-semibold text-slate-800">{{ lienhe.HoTen }}</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-500">Email</p>
+                            <p class="font-semibold text-slate-800">{{ lienhe.Email }}</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-500">Điện thoại</p>
+                            <p class="font-semibold text-slate-800">{{ lienhe.DienThoai if lienhe.DienThoai else 'Không có' }}</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-500">Ngày gửi</p>
+                            <p class="font-semibold text-slate-800">{{ lienhe.NgayGui.strftime('%d/%m/%Y %H:%M') if lienhe.NgayGui else 'N/A' }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-slate-500 text-sm mb-2">Nội dung</p>
+                        <p class="text-slate-800 leading-7 whitespace-pre-line">{{ lienhe.NoiDung }}</p>
+                    </div>
+                </div>
+
+                <div class="col-span-1 bg-white border border-slate-200 rounded-2xl p-6 h-fit">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Cập nhật xử lý</h3>
+                    <p class="text-sm text-slate-500 mb-4">ID liên hệ: LH-{{ '%04d' % lienhe.LienHeID }}</p>
+
+                    <form method="POST" action="/admin/lienhe/capnhat-trangthai/{{ lienhe.LienHeID }}" class="space-y-4">
+                        <label class="block text-sm font-semibold text-slate-700">Trạng thái</label>
+                        <select name="trang_thai" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/40 bg-white">
+                            {% for status in statuses %}
+                            <option value="{{ status }}" {% if lienhe.TrangThai == status %}selected{% endif %}>{{ status }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit" class="w-full px-4 py-3 bg-primary text-white rounded-xl font-semibold">Lưu trạng thái</button>
+                    </form>
+
+                    <div class="mt-5 p-4 rounded-xl bg-blue-50 border border-blue-100">
+                        <p class="text-xs text-blue-700">Gợi ý: khi đã gửi phản hồi cho khách, chuyển sang "Đã phản hồi". Khi hoàn tất xử lý, chuyển sang "Đã đóng".</p>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-800 mb-3">Gửi phản hồi cho khách</h4>
+                        <form method="POST" action="/admin/lienhe/phanhoi/{{ lienhe.LienHeID }}" class="space-y-3">
+                            <textarea
+                                name="noi_dung_phan_hoi"
+                                rows="5"
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/40"
+                                placeholder="Nhập nội dung phản hồi gửi đến email khách..."
+                                required
+                            ></textarea>
+                            <button type="submit" class="w-full px-4 py-3 bg-slate-800 text-white rounded-xl font-semibold">Gửi email phản hồi</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

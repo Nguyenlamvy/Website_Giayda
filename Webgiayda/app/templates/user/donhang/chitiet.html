@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết đơn hàng - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/material-symbols@latest/outlined.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center">
+            <a href="{{ url_for('user.home') }}" class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-blue-600 text-3xl">architecture</span>
+                <span class="text-xl font-black tracking-tighter text-slate-900">WEBGIAYDA</span>
+            </a>
+        </div>
+    </header>
+    <div class="p-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="mb-6 flex items-center justify-between gap-4">
+            <div>
+                <a href="/don-hang" class="ui-back-link">
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Quay lại danh sách đơn hàng
+                </a>
+                <h1 class="text-3xl font-black text-slate-800 mt-3">Chi tiết đơn hàng #{{ order.DonHangID }}</h1>
+                <p class="text-slate-500 mt-2">Ngày đặt: {{ order.NgayDatText }}</p>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        {% if category == 'order_success' %}
+        <div class="mb-6 rounded-2xl bg-emerald-50 border border-emerald-200 px-6 py-5 flex items-start gap-4 shadow-sm">
+            <span class="material-symbols-outlined text-emerald-500 text-3xl mt-0.5">check_circle</span>
+            <div>
+                <p class="font-bold text-emerald-800 text-lg">Đặt hàng thành công!</p>
+                <p class="text-emerald-700 mt-1">{{ message }} Mã đơn hàng của bạn là <span class="font-bold">#{{ order.DonHangID }}</span>.</p>
+                <div class="mt-3 flex gap-3">
+                    <a href="{{ url_for('user.don_hang_cua_toi') }}" class="text-sm font-semibold text-emerald-700 hover:underline">Xem tất cả đơn hàng</a>
+                    <span class="text-emerald-400">·</span>
+                    <a href="{{ url_for('user.home') }}" class="text-sm font-semibold text-emerald-700 hover:underline">Tiếp tục mua sắm</a>
+                </div>
+            </div>
+        </div>
+        {% elif category == 'order_error' %}
+        <div class="mb-4 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">{{ message }}</div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <script>
+            setTimeout(function() {
+                document.querySelectorAll('.mb-6.rounded-2xl.bg-emerald-50, .mb-4.rounded-xl.bg-red-50').forEach(function(el) {
+                    el.style.transition = 'opacity 0.5s';
+                    el.style.opacity = 0;
+                    setTimeout(function() { el.style.display = 'none'; }, 500);
+                });
+            }, 5000);
+        </script>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-800 mb-4">Sản phẩm trong đơn</h2>
+                    <div class="space-y-4">
+                        {% for item in order.Items %}
+                        <div class="flex gap-4 items-center border border-slate-100 rounded-xl p-3">
+                            <img src="{{ item.UrlAnh }}" alt="{{ item.TenSanPham }}" class="w-20 h-20 rounded-xl object-cover border border-slate-200">
+                            <div class="flex-1">
+                                <h3 class="font-bold text-slate-800">{{ item.TenSanPham }}</h3>
+                                <p class="text-sm text-slate-500">Size {{ item.GiaTriSize }} | Số lượng: {{ item.SoLuong }}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-slate-500">{{ item.DonGiaText }}</p>
+                                <p class="font-bold text-slate-800">{{ item.ThanhTienText }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-800 mb-4">Lịch sử vận chuyển</h2>
+                    {% if order.LichSuVanChuyen %}
+                    <div class="space-y-4">
+                        {% for history in order.LichSuVanChuyen %}
+                        <div class="border-l-4 border-blue-500 pl-4 py-1">
+                            <p class="font-semibold text-slate-800">{{ history.TrangThai }}</p>
+                            <p class="text-sm text-slate-500">{{ history.ThoiGianText }} - {{ history.DiaDiem }}</p>
+                            {% if history.GhiChu %}
+                            <p class="text-sm text-slate-600 mt-1">{{ history.GhiChu }}</p>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-slate-500">Chưa có lịch sử vận chuyển.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-800 mb-4">Thông tin đơn hàng</h2>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Tổng tiền</span><span class="font-semibold text-slate-800">{{ order.TongTienText }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Trạng thái</span><span class="font-semibold text-slate-800">{{ order.TrangThai }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Thanh toán</span><span class="font-semibold text-slate-800">{{ order.TrangThaiThanhToan }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Vận chuyển</span><span class="font-semibold text-slate-800">{{ order.TrangThaiVanChuyen }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Phương thức</span><span class="font-semibold text-slate-800">{{ order.PhuongThuc }}</span></div>
+                        {% if order.NgayThanhToanText %}
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Ngày thanh toán</span><span class="font-semibold text-slate-800">{{ order.NgayThanhToanText }}</span></div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if order.PhuongThuc == 'Chuyển khoản' and order.ThongTinChuyenKhoan %}
+                <div class="bg-white border border-blue-200 rounded-2xl p-6 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-800 mb-4">Thông tin chuyển khoản</h2>
+                    <div class="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                        Quy trình: <span class="font-semibold">Chờ chuyển khoản</span> → <span class="font-semibold">Đang đối soát</span> → <span class="font-semibold">Đã thanh toán</span>
+                    </div>
+                    {% if order.ThongTinChuyenKhoan.QrImageUrl %}
+                    <div class="mb-4 rounded-xl border border-slate-200 bg-white p-4">
+                        <p class="text-sm font-semibold text-slate-700 mb-3">Quét mã QR để chuyển khoản nhanh</p>
+                        <img src="{{ order.ThongTinChuyenKhoan.QrImageUrl }}" alt="Mã QR chuyển khoản" class="w-56 h-56 mx-auto object-contain border border-slate-200 rounded-xl">
+                    </div>
+                    {% endif %}
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Ngân hàng</span><span class="font-semibold text-slate-800">{{ order.ThongTinChuyenKhoan.BankName }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Số tài khoản</span><span class="font-semibold text-slate-800">{{ order.ThongTinChuyenKhoan.AccountNumber }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Chủ tài khoản</span><span class="font-semibold text-slate-800">{{ order.ThongTinChuyenKhoan.AccountHolder }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Số tiền</span><span class="font-semibold text-slate-800">{{ order.ThongTinChuyenKhoan.AmountText }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-slate-500">Nội dung CK</span><span class="font-semibold text-blue-700">{{ order.ThongTinChuyenKhoan.TransferReference }}</span></div>
+                    </div>
+                    {% if order.TrangThaiThanhToan == 'Chờ chuyển khoản' %}
+                    <form method="POST" action="{{ url_for('user.xac_nhan_chuyen_khoan', don_hang_id=order.DonHangID) }}" class="mt-4">
+                        <button type="submit" class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors">
+                            Tôi đã chuyển khoản
+                        </button>
+                    </form>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+                        <p class="text-xs font-semibold text-slate-700">Mô phỏng ngân hàng (dành cho demo/đồ án)</p>
+                        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <form method="POST" action="{{ url_for('user.mo_phong_ngan_hang', don_hang_id=order.DonHangID) }}">
+                                <input type="hidden" name="ket_qua" value="success">
+                                <button type="submit" class="w-full rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors">
+                                    Giả lập giao dịch thành công
+                                </button>
+                            </form>
+                            <form method="POST" action="{{ url_for('user.mo_phong_ngan_hang', don_hang_id=order.DonHangID) }}">
+                                <input type="hidden" name="ket_qua" value="failed">
+                                <button type="submit" class="w-full rounded-lg bg-rose-600 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-700 transition-colors">
+                                    Giả lập giao dịch thất bại
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                        Sau khi bạn bấm xác nhận, hệ thống sẽ ghi nhận <strong>đã thanh toán</strong> ngay (chế độ demo).
+                    </div>
+                    {% elif order.TrangThaiThanhToan == 'Đang đối soát' %}
+                    <div class="mt-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+                        Hệ thống đã ghi nhận yêu cầu đối soát. Admin sẽ xác nhận thanh toán sau khi kiểm tra giao dịch.
+                    </div>
+                    {% elif order.TrangThaiThanhToan == 'Đối soát bị từ chối' %}
+                    <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                        Đối soát chuyển khoản chưa thành công.
+                        {% if order.LyDoTuChoi %}
+                        <div class="mt-1"><strong>Lý do:</strong> {{ order.LyDoTuChoi }}</div>
+                        {% endif %}
+                        <div class="mt-1">Bạn kiểm tra lại giao dịch và bấm xác nhận lại sau khi đã chuyển đúng nội dung.</div>
+                    </div>
+                    <form method="POST" action="{{ url_for('user.xac_nhan_chuyen_khoan', don_hang_id=order.DonHangID) }}" class="mt-3">
+                        <button type="submit" class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors">
+                            Tôi đã chuyển khoản lại
+                        </button>
+                    </form>
+                    <form method="POST" action="{{ url_for('user.mo_phong_ngan_hang', don_hang_id=order.DonHangID) }}" class="mt-2">
+                        <input type="hidden" name="ket_qua" value="success">
+                        <button type="submit" class="w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
+                            Giả lập lại giao dịch thành công
+                        </button>
+                    </form>
+                    {% elif order.TrangThaiThanhToan != 'Đã thanh toán' %}
+                    <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                        Vui lòng chuyển đúng số tiền và đúng nội dung để admin đối soát nhanh.
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h2 class="text-xl font-bold text-slate-800 mb-4">Giao nhận</h2>
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <p><span class="font-semibold">Địa chỉ:</span> {{ order.DiaChiGiao }}</p>
+                        <p><span class="font-semibold">Điện thoại:</span> {{ order.SoDienThoaiNhan }}</p>
+                        <p><span class="font-semibold">Đơn vị VC:</span> {{ order.DonViVanChuyen }}</p>
+                        <p><span class="font-semibold">Mã vận đơn:</span> {{ order.MaVanDon }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    {% include 'user/_footer.html' %}
+</body>
+</html>

@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sửa khuyến mãi - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2d9feb',
+                        'background-light': '#f8fafc'
+                    },
+                    fontFamily: {
+                        display: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="bg-background-light font-display text-slate-900 min-h-screen">
+<div class="flex min-h-screen">
+    <aside class="sidebar-glass w-72 flex-shrink-0 h-screen sticky top-0 flex flex-col">
+        <div class="p-8">
+            <div class="flex items-center gap-3">
+                <div class="size-10 bg-primary flex items-center justify-center rounded-xl shadow-lg shadow-primary/30">
+                    <span class="material-symbols-outlined text-white">architecture</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-slate-800">WEBGIAYDA</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Admin Luxury Suite</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto px-4 pb-8 space-y-1 custom-scrollbar">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-semibold">Bảng điều khiển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/sanpham/danhsach">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-semibold">Quản lý Sản phẩm</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhmuc/danhsach">
+                <span class="material-symbols-outlined">category</span>
+                <span class="text-sm font-semibold">Quản lý Danh mục</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tonkho/danhsach">
+                <span class="material-symbols-outlined">warehouse</span>
+                <span class="text-sm font-semibold">Quản lý Tồn kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/nhapkho/danhsach">
+                <span class="material-symbols-outlined">input</span>
+                <span class="text-sm font-semibold">Quản lý Nhập kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/donhang/danhsach">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-semibold">Quản lý Đơn hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khachhang/danhsach">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-semibold">Quản lý Khách hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-md shadow-primary/20" href="/admin/khuyenmai/danhsach">
+                <span class="material-symbols-outlined">local_offer</span>
+                <span class="text-sm font-semibold">Quản lý Khuyến mãi</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/vanchuyen/danhsach">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span class="text-sm font-semibold">Quản lý Vận chuyển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhgia/danhsach">
+                <span class="material-symbols-outlined">star_rate</span>
+                <span class="text-sm font-semibold">Quản lý Đánh giá</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tintuc/danhsach">
+                <span class="material-symbols-outlined">newspaper</span>
+                <span class="text-sm font-semibold">Quản lý Tin tức</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/lienhe/danhsach">
+                <span class="material-symbols-outlined">contact_support</span>
+                <span class="text-sm font-semibold">Quản lý Liên hệ</span>
+            </a>
+        </nav>
+
+        <div class="p-6">
+            <div class="w-full rounded-xl bg-slate-100 text-slate-700 px-4 py-3">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                    <span class="text-sm font-semibold truncate">{{ admin_username }}</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-8 bg-[#f6f8fa]">
+        <div class="max-w-2xl mx-auto glass-card rounded-2xl p-6 md:p-8">
+            <h2 class="text-2xl font-extrabold text-slate-800 mb-1">Sửa khuyến mãi #{{ km.KhuyenMaiID }}</h2>
+            <p class="text-slate-500 text-sm mb-6">Cập nhật thông tin chương trình khuyến mãi.</p>
+
+            {% if error %}
+            <div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm font-semibold">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">
+                        Tên khuyến mãi <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" name="ten" required 
+                           value="{{ form_data.ten if form_data.ten is not none else km.TenKhuyenMai }}" 
+                           placeholder="VD: Flash Sale Cuối Tuần, Khuyến Mãi Tết..." 
+                           class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">
+                        Loại giảm <span class="text-red-500">*</span>
+                    </label>
+                    <div class="flex gap-4">
+                        {% set loai_giam_val = form_data.loai_giam if form_data.loai_giam is not none else km.LoaiGiam %}
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="loai_giam" value="PhanTram" 
+                                   {% if loai_giam_val == 'PhanTram' %}checked{% endif %}
+                                   class="text-primary focus:ring-primary">
+                            <span class="text-sm font-medium">Phần trăm (%)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="loai_giam" value="TienMat" 
+                                   {% if loai_giam_val == 'TienMat' %}checked{% endif %}
+                                   class="text-primary focus:ring-primary">
+                            <span class="text-sm font-medium">Tiền mặt (VNĐ)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">
+                        Giá trị giảm <span class="text-red-500">*</span>
+                    </label>
+                    <input type="number" name="gia_tri" required 
+                           value="{{ form_data.gia_tri if form_data.gia_tri is not none else km.GiaTriGiam }}" 
+                           step="0.01" min="0.01" 
+                           placeholder="VD: 10 (cho 10%) hoặc 50000 (cho 50,000đ)" 
+                           class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+                    <p class="text-xs text-slate-500 mt-1">Nếu chọn phần trăm, nhập giá trị từ 0-100</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-slate-700">
+                            Ngày bắt đầu <span class="text-red-500">*</span>
+                        </label>
+                        {% set ngay_bd = form_data.ngay_bat_dau if form_data.ngay_bat_dau is not none else (km.NgayBatDau.strftime('%Y-%m-%dT%H:%M') if km.NgayBatDau else '') %}
+                        <input type="datetime-local" name="ngay_bat_dau" required value="{{ ngay_bd }}" 
+                               class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2 text-slate-700">
+                            Ngày kết thúc <span class="text-red-500">*</span>
+                        </label>
+                        {% set ngay_kt = form_data.ngay_ket_thuc if form_data.ngay_ket_thuc is not none else (km.NgayKetThuc.strftime('%Y-%m-%dT%H:%M') if km.NgayKetThuc else '') %}
+                        <input type="datetime-local" name="ngay_ket_thuc" required value="{{ ngay_kt }}" 
+                               class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-slate-700">Trạng thái</label>
+                    <select name="trangthai" class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+                        {% set tt_val = form_data.trangthai if form_data.trangthai is not none else km.TrangThai %}
+                        <option value="1" {% if tt_val == 1 or tt_val == '1' %}selected{% endif %}>Hoạt động</option>
+                        <option value="0" {% if tt_val == 0 or tt_val == '0' %}selected{% endif %}>Ngưng</option>
+                    </select>
+                </div>
+
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-semibold shadow-md shadow-primary/20 hover:brightness-110 transition-all">
+                        <span class="material-symbols-outlined text-[20px]">save</span>
+                        Cập nhật
+                    </button>
+                    <a href="/admin/khuyenmai/danhsach" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm">
+                        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                        Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

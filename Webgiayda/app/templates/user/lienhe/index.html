@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://cdn.jsdelivr.net/npm/material-symbols@latest/outlined.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('user.home') }}" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-600 text-3xl">architecture</span>
+                    <h1 class="text-xl font-black tracking-tighter text-slate-900">WEBGIAYDA</h1>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.home') }}">Trang chủ</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.gioi_thieu') }}">Giới thiệu</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.tat_ca_san_pham') }}">Sản phẩm</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.tin_tuc') }}">Tin tức</a>
+                    <a class="text-sm font-semibold text-blue-600" href="{{ url_for('user.lien_he') }}">Liên hệ</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a class="p-2 hover:bg-slate-100 rounded-full transition-colors relative" href="{{ url_for('user.gio_hang') }}">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        {% if cart_badge_count > 0 %}
+                        <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] leading-[18px] text-center font-bold">{{ cart_badge_count if cart_badge_count < 100 else '99+' }}</span>
+                        {% endif %}
+                    </a>
+                    {% if khachhang %}
+                    <details class="relative">
+                        <summary class="list-none px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">account_circle</span>
+                            <span>{{ khachhang.HoTen if khachhang.HoTen else khachhang.Email }}</span>
+                            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                        </summary>
+                        <div class="absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50">
+                            <a class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50" href="{{ url_for('user.thong_tin') }}">Thông tin tài khoản</a>
+                            <a class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50" href="{{ url_for('user.don_hang_cua_toi') }}">Đơn hàng của tôi</a>
+                            <a class="block px-4 py-2 text-sm text-rose-600 hover:bg-rose-50" href="{{ url_for('user.logout') }}">Đăng xuất</a>
+                        </div>
+                    </details>
+                    {% else %}
+                    <a class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.login') }}">
+                        Đăng nhập
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <h1 class="text-4xl font-black text-slate-800">Liên hệ với chúng tôi</h1>
+                <p class="text-slate-500 mt-2">Nếu bạn có câu hỏi hoặc cần hỗ trợ, hãy để lại thông tin. Chúng tôi sẽ phản hồi sớm nhất.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Thông tin liên hệ</h3>
+                    <div class="space-y-3 text-slate-600 text-sm">
+                        <p class="flex items-start gap-2"><span class="material-symbols-outlined text-blue-600 text-[18px]">location_on</span> 123 Đường 3/2, Quận Ninh Kiều, Cần Thơ</p>
+                        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-blue-600 text-[18px]">call</span> 0123 456 789</p>
+                        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-blue-600 text-[18px]">mail</span> support@shopgiay.com</p>
+                        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-blue-600 text-[18px]">schedule</span> 8h00 - 22h00 mỗi ngày</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 lg:col-span-2">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Gửi liên hệ</h3>
+
+                    {% if success %}
+                    <div class="mb-4 rounded-xl border border-green-200 bg-green-50 text-green-700 px-4 py-3 text-sm font-semibold">
+                        Gửi liên hệ thành công. Chúng tôi sẽ phản hồi bạn trong thời gian sớm nhất.
+                    </div>
+                    {% endif %}
+
+                    {% if error %}
+                    <div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm font-semibold">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" action="{{ url_for('user.gui_lien_he') }}" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Họ tên <span class="text-red-500">*</span></label>
+                                <input type="text" name="ho_ten" required value="{{ form_data.ho_ten if form_data else '' }}" class="w-full rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500" placeholder="Nguyễn Văn A">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Email <span class="text-red-500">*</span></label>
+                                <input type="email" name="email" required value="{{ form_data.email if form_data else '' }}" class="w-full rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500" placeholder="example@gmail.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Số điện thoại</label>
+                            <input type="text" name="dien_thoai" value="{{ form_data.dien_thoai if form_data else '' }}" class="w-full rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500" placeholder="0123 456 789">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Nội dung liên hệ <span class="text-red-500">*</span></label>
+                            <textarea name="noi_dung" rows="5" required class="w-full rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500" placeholder="Nhập nội dung cần hỗ trợ...">{{ form_data.noi_dung if form_data else '' }}</textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="ui-btn-primary">
+                                <span class="material-symbols-outlined text-[18px]">send</span>
+                                Gửi liên hệ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-3">Bản đồ / Kênh mạng xã hội</h3>
+                <p class="text-slate-600 text-sm mb-4">Vị trí cửa hàng và các kênh liên hệ nhanh.</p>
+
+                <div class="rounded-2xl overflow-hidden border border-slate-200 mb-5">
+                    <iframe
+                        title="Bản đồ cửa hàng WEBGIAYDA"
+                        src="https://www.google.com/maps?q=123%20%C4%90%C6%B0%E1%BB%9Dng%203%2F2%2C%20Qu%E1%BA%ADn%20Ninh%20Ki%E1%BB%81u%2C%20C%E1%BA%A7n%20Th%C6%A1&output=embed"
+                        width="100%"
+                        height="320"
+                        style="border:0;"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">Facebook: fb.com/webgiayda</div>
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">Zalo: 0123 456 789</div>
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">Instagram: @webgiayda</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    {% include 'user/_footer.html' %}
+</body>
+</html>

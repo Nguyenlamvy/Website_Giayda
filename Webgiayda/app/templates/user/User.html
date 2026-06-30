@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WEBGIAYDA - Nâng tầm bước chân thượng lưu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.bunny.net/css?family=manrope:300,400,500,600,700,800&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/material-symbols@latest/outlined.css" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb",
+                        "pastel-blue": "#e9eef6",
+                        "pastel-cream": "#f1f4f9",
+                        "pastel-gray": "#e6ebf2",
+                        "background-light": "#edf1f6",
+                        "background-dark": "#111b21",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .product-card:hover .hover-zoom { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white/70 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Logo -->
+<a href="{{ url_for('user.home') }}" class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-600 text-3xl">architecture</span>
+<h1 class="text-xl font-black tracking-tighter text-slate-900 dark:text-white">WEBGIAYDA</h1>
+</a>
+<!-- Main Menu -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="{{ url_for('user.home') }}">Trang chủ</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="{{ url_for('user.gioi_thieu') }}">Giới thiệu</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="{{ url_for('user.home') }}#danh-muc">Sản phẩm</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="{{ url_for('user.home') }}#tin-tuc">Tin tức</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="{{ url_for('user.lien_he') }}">Liên hệ</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-pastel-gray dark:bg-slate-800 border-none rounded-full text-sm w-48 lg:w-64 focus:ring-2 focus:ring-primary/20" placeholder="Tìm kiếm sản phẩm..." type="text"/>
+</div>
+<a class="p-2 hover:bg-pastel-gray dark:hover:bg-slate-800 rounded-full transition-colors relative" href="{{ url_for('user.gio_hang') }}">
+<span class="material-symbols-outlined">shopping_cart</span>
+{% if cart_badge_count > 0 %}
+<span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] leading-[18px] text-center font-bold">{{ cart_badge_count if cart_badge_count < 100 else '99+' }}</span>
+{% endif %}
+</a>
+{% if khachhang %}
+<details class="relative">
+<summary class="list-none px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-sm font-semibold hover:text-primary transition-colors cursor-pointer flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">account_circle</span>
+<span>{{ khachhang.HoTen if khachhang.HoTen else khachhang.Email }}</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</summary>
+<div class="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-2 z-50">
+<a class="block px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700" href="{{ url_for('user.thong_tin') }}">Thông tin tài khoản</a>
+<a class="block px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700" href="{{ url_for('user.don_hang_cua_toi') }}">Đơn hàng của tôi</a>
+<a class="block px-4 py-2 text-sm text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20" href="{{ url_for('user.logout') }}">Đăng xuất</a>
+</div>
+</details>
+{% else %}
+<a class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-sm font-semibold hover:text-primary transition-colors" href="/dang-nhap">
+Đăng nhập
+</a>
+{% endif %}
+</div>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section id="gioi-thieu" class="relative bg-pastel-cream/80 dark:bg-slate-900 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 flex flex-col lg:flex-row items-center gap-12">
+<div class="flex-1 w-full max-w-2xl">
+<div class="relative aspect-square overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-black shadow-2xl">
+<iframe
+class="absolute inset-0 w-full h-full scale-[1.34] pointer-events-none"
+src="https://www.youtube.com/embed/lU_UNOCTNns?autoplay=1&mute=1&controls=0&loop=1&playlist=lU_UNOCTNns&modestbranding=1&rel=0&playsinline=1"
+title="Video quảng cáo giày da WEBGIAYDA"
+frameborder="0"
+allow="autoplay; encrypted-media; picture-in-picture"
+referrerpolicy="strict-origin-when-cross-origin"
+allowfullscreen
+loading="lazy"></iframe>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/45 to-slate-950/25"></div>
+<div class="absolute inset-0 z-10 p-5 md:p-7 lg:p-8 flex flex-col justify-end text-left">
+<span class="inline-flex w-fit px-3 py-1.5 bg-white/10 border border-white/20 text-cyan-200 text-[11px] font-bold uppercase tracking-[0.2em] rounded-full">Bộ sưu tập 2024</span>
+<h2 class="mt-3 text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-tight text-white">
+Nâng tầm bước chân <span class="text-cyan-200 italic font-light">thượng lưu</span>
+</h2>
+<p class="mt-2 text-sm md:text-base text-slate-200 max-w-lg">
+Khám phá bộ sưu tập giày da thủ công tinh xảo, kết hợp hoàn mỹ giữa nghệ thuật truyền thống và công nghệ hiện đại.
+</p>
+<div class="mt-5 flex flex-col sm:flex-row gap-3">
+<a class="px-6 py-3 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all inline-flex items-center justify-center" href="#flash-sale">
+Mua ngay
+</a>
+<a class="px-6 py-3 bg-white/95 text-slate-900 font-bold rounded-xl border border-slate-200 hover:bg-white transition-all inline-flex items-center justify-center" href="{{ url_for('user.tat_ca_san_pham') }}">
+Xem bộ sưu tập
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 w-full max-w-2xl">
+<div class="relative aspect-square rounded-2xl overflow-hidden shadow-2xl">
+<img alt="Luxury leather shoes" class="w-full h-full object-cover" data-alt="Luxury hand-crafted brown leather dress shoes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6oBIdZ_V4BxcfFJ0PVhnp946F5YOKuMSxcGIS02LY4HZWPxf6eYxqMN5q81F8YQ4CFi4Yqv7bzKvrJyQO1JDJBNJxQ8O8in2E3tM8bmJFHHLxbw76DIh45cadpKuPBGXq2Zjp2qWJoSBYRLKRXR6_fBUr8F98fTCL2VbEInMVecfdXG5go8k9SB0_Bf2bVVrhVqzpKpICNA-kNH5zKMfjDAA2GSUPxBVuYubId5aWzW93-tPnFIn2Y8p31RsOnTBy1bZsH_tMyxw"/>
+<div class="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white/35 dark:bg-slate-900/30 rounded-[2rem]" id="danh-muc">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h3 class="text-3xl font-bold tracking-tight">Danh mục sản phẩm</h3>
+<p class="text-slate-500 mt-2">Đa dạng phong cách cho mọi lựa chọn của bạn</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 hover:underline" href="{{ url_for('user.tat_ca_san_pham') }}">
+                    Xem tất cả sản phẩm <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="relative">
+<button id="cat-scroll-prev" type="button" class="absolute left-1 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow hover:bg-white transition-all" aria-label="Kéo danh mục sang trái">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-100">chevron_left</span>
+</button>
+<button id="cat-scroll-next" type="button" class="absolute right-1 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow hover:bg-white transition-all" aria-label="Kéo danh mục sang phải">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-100">chevron_right</span>
+</button>
+<div id="categoriesScroller" class="overflow-x-auto pb-2 px-12 scroll-smooth">
+<div class="flex gap-6 min-w-max">
+{% if categories %}
+{% for dm in categories %}
+{% set img = category_images[loop.index0 % (category_images|length)] %}
+<div class="group relative w-56 sm:w-60 lg:w-64 aspect-[3/4] rounded-2xl overflow-hidden cursor-pointer shadow-sm flex-none">
+<a href="{{ url_for('user.xem_danh_muc', danhmuc_id=dm.DanhMucID) }}" class="block w-full h-full">
+<img alt="Category image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="{{ img }}"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+<h4 class="text-white text-xl font-bold">{{ dm.TenDanhMuc }}</h4>
+<p class="text-white/70 text-sm">{{ dm.SoSanPham }} Sản phẩm</p>
+</div>
+</a>
+</div>
+{% endfor %}
+{% else %}
+<div class="bg-white/70 border border-slate-200 rounded-2xl p-10 text-center text-slate-500 w-full">
+    Chưa có danh mục đang hoạt động.
+</div>
+{% endif %}
+</div>
+</div>
+</div>
+</section>
+<!-- Flash Sale Section -->
+<section class="py-20 bg-pastel-blue/70 dark:bg-slate-800/45" id="flash-sale">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-500 text-4xl">bolt</span>
+<h3 class="text-3xl font-bold tracking-tight">Flash Sale</h3>
+<div class="flex gap-2 ml-4">
+<span class="bg-slate-900 text-white px-2 py-1 rounded-lg font-mono font-bold">02</span>
+<span class="text-slate-900 font-bold">:</span>
+<span class="bg-slate-900 text-white px-2 py-1 rounded-lg font-mono font-bold">45</span>
+<span class="text-slate-900 font-bold">:</span>
+<span class="bg-slate-900 text-white px-2 py-1 rounded-lg font-mono font-bold">12</span>
+</div>
+</div>
+<a class="bg-white/50 hover:bg-white dark:bg-slate-700 px-6 py-2 rounded-full font-bold transition-all border border-slate-200 dark:border-slate-600" href="{{ url_for('user.tat_ca_san_pham') }}">
+                        Xem tất cả sản phẩm
+                    </a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+{% if flash_products %}
+{% for sp in flash_products %}
+<div class="product-card group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 {% if sp.HetHang %}opacity-75{% endif %}">
+<div class="relative aspect-square overflow-hidden bg-pastel-gray">
+<img alt="{{ sp.TenSanPham }}" class="w-full h-full object-cover hover-zoom transition-transform duration-500 {% if sp.HetHang %}filter grayscale{% endif %}" src="{{ sp.UrlAnh }}"/>
+{% if sp.PhanTramGiam > 0 %}
+<div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">-{{ sp.PhanTramGiam }}%</div>
+{% endif %}
+<form action="/yeu-thich/toggle/{{ sp.SanPhamID }}" method="POST" class="absolute top-4 right-4">
+<button class="bg-white/90 dark:bg-slate-800/90 p-2 rounded-full shadow-lg hover:bg-white transition-colors" type="submit" title="{% if sp.IsYeuThich %}Bỏ yêu thích{% else %}Thêm yêu thích{% endif %}">
+<span class="material-symbols-outlined {% if sp.IsYeuThich %}text-red-500{% else %}text-slate-500{% endif %}">{% if sp.IsYeuThich %}favorite{% else %}favorite_border{% endif %}</span>
+</button>
+</form>
+{% if sp.HetHang %}
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+<span class="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-xl font-bold border border-white/30">HẾT HÀNG</span>
+</div>
+{% endif %}
+<a class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-800/90 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity" href="{{ url_for('user.them_vao_gio_hang', sanpham_id=sp.SanPhamID) }}">
+<span class="material-symbols-outlined text-primary">add_shopping_cart</span>
+</a>
+</div>
+<div class="p-5">
+<p class="text-xs text-slate-400 font-bold uppercase tracking-wider">{{ sp.TenDanhMuc }}</p>
+<h5 class="text-lg font-bold mt-1 group-hover:text-primary transition-colors">{{ sp.TenSanPham }}</h5>
+<div class="flex items-center gap-3 mt-3">
+<span class="text-xl font-bold text-slate-900 dark:text-white">{{ sp.GiaSauGiamText }}</span>
+{% if sp.GiaSauGiam < sp.Gia %}
+<span class="text-sm text-slate-400 line-through">{{ sp.GiaText }}</span>
+{% endif %}
+</div>
+<a class="mt-4 inline-flex items-center justify-center w-full px-4 py-2 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90 transition-all" href="{{ url_for('user.xem_san_pham', sanpham_id=sp.SanPhamID) }}">Xem sản phẩm</a>
+</div>
+</div>
+{% endfor %}
+{% else %}
+<div class="col-span-4 bg-white/70 border border-slate-200 rounded-2xl p-10 text-center text-slate-500">
+    Hiện chưa có sản phẩm khuyến mãi đang diễn ra.
+</div>
+{% endif %}
+</div>
+</div>
+</section>
+<!-- News Section -->
+<section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white/30 dark:bg-slate-900/25 rounded-[2rem] mt-8" id="tin-tuc">
+<div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+<div>
+<h3 class="text-3xl font-bold tracking-tight">Tin tức mới nhất</h3>
+<p class="text-slate-500 mt-2">Cập nhật bài viết mới từ WEBGIAYDA</p>
+</div>
+<a class="inline-flex items-center gap-1 text-primary font-semibold hover:underline" href="{{ url_for('user.tin_tuc') }}">
+Xem tất cả <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+{% if latest_news %}
+{% for tt in latest_news %}
+<article class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all">
+<a href="{{ url_for('user.chi_tiet_tin_tuc', tintuc_id=tt.TinTucID) }}" class="block aspect-[16/10] overflow-hidden bg-slate-100">
+<img src="{{ tt.HinhAnh }}" alt="{{ tt.TieuDe }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"/>
+</a>
+<div class="p-6">
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">{{ tt.NgayDangText }}</p>
+<h4 class="mt-2 text-lg font-bold leading-snug">{{ tt.TieuDe }}</h4>
+<p class="mt-3 text-sm text-slate-600 dark:text-slate-300">{{ tt.TomTat }}</p>
+<a href="{{ url_for('user.chi_tiet_tin_tuc', tintuc_id=tt.TinTucID) }}" class="mt-5 inline-flex items-center gap-1 text-primary font-semibold hover:underline">
+Đọc tiếp <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</article>
+{% endfor %}
+{% else %}
+<div class="md:col-span-3 bg-white/70 border border-slate-200 rounded-2xl p-10 text-center text-slate-500">
+    Chưa có tin tức để hiển thị.
+</div>
+{% endif %}
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="py-20 bg-background-dark text-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-gradient-to-r from-primary to-blue-600 rounded-[2rem] p-8 lg:p-16 flex flex-col lg:flex-row items-center gap-12 overflow-hidden relative">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+<div class="flex-1 space-y-6 relative z-10">
+<h3 class="text-3xl lg:text-5xl font-800 tracking-tight">Trở thành hội viên, nhận ngay ưu đãi 10%</h3>
+<p class="text-white/80 text-lg">Đăng ký nhận tin để cập nhật những bộ sưu tập mới nhất và các chương trình khuyến mãi độc quyền từ WEBGIAYDA.</p>
+<form class="flex flex-col sm:flex-row gap-4 mt-8">
+<input class="flex-1 bg-white/10 border-white/20 rounded-xl px-6 py-4 focus:ring-2 focus:ring-white placeholder:text-white/50 backdrop-blur-sm" placeholder="Địa chỉ email của bạn" type="email"/>
+<button class="bg-white text-primary font-bold px-10 py-4 rounded-xl hover:bg-white/90 transition-all" type="submit">Tham gia ngay</button>
+</form>
+</div>
+<div class="flex-1 hidden lg:block relative">
+<img alt="Luxury watch and shoes" class="rounded-2xl shadow-2xl rotate-3 scale-110" data-alt="Composition of luxury leather accessories like watch and shoe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEM04k9otkRPzfe6me2efOMmIo_vSMLsPlzoaYgu6X8X0TYRaFSWkUZ_nCUiZhUM7IIvDL7cVqyZ2J4Fg0gr8efr6P1WTl2DAtVGwF6ulCZsYKa7c6D1ELoMx00UJi30PXmgorco5tZ8jrg_qAwVwcxf_LzVsS0xSVrlzKaL5CD5N_XLMCUP5_doB9W5lWrzO5DiGlDZnJudbCXOS4GzVL3iBJux2fGzmrBj7z8wjn4Q-J-lAD6J_nRx3y1oa1rSwCR96xpTg7KWw"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+{% include 'user/_footer.html' %}
+
+<script>
+(function () {
+    const scroller = document.getElementById('categoriesScroller');
+    const prevBtn = document.getElementById('cat-scroll-prev');
+    const nextBtn = document.getElementById('cat-scroll-next');
+    if (!scroller || !prevBtn || !nextBtn) return;
+
+    const stepSize = () => Math.max(260, Math.floor(scroller.clientWidth * 0.8));
+
+    function updateButtons() {
+        const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
+        const atStart = scroller.scrollLeft <= 4;
+        const atEnd = scroller.scrollLeft >= (maxScrollLeft - 4);
+
+        prevBtn.disabled = atStart;
+        nextBtn.disabled = atEnd;
+
+        prevBtn.classList.toggle('opacity-40', atStart);
+        nextBtn.classList.toggle('opacity-40', atEnd);
+        prevBtn.classList.toggle('cursor-not-allowed', atStart);
+        nextBtn.classList.toggle('cursor-not-allowed', atEnd);
+    }
+
+    prevBtn.addEventListener('click', function () {
+        scroller.scrollBy({ left: -stepSize(), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', function () {
+        scroller.scrollBy({ left: stepSize(), behavior: 'smooth' });
+    });
+
+    scroller.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
+})();
+</script>
+</body></html>

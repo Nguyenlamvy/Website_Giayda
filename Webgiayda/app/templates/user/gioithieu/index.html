@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/material-symbols@latest/outlined.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="{{ url_for('user.home') }}" class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-600 text-3xl">architecture</span>
+                    <h1 class="text-xl font-black tracking-tighter text-slate-900">WEBGIAYDA</h1>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.home') }}">Trang chủ</a>
+                    <a class="text-sm font-semibold text-blue-600" href="{{ url_for('user.gioi_thieu') }}">Giới thiệu</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.tat_ca_san_pham') }}">Sản phẩm</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.tin_tuc') }}">Tin tức</a>
+                    <a class="text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.lien_he') }}">Liên hệ</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a class="p-2 hover:bg-slate-100 rounded-full transition-colors relative" href="{{ url_for('user.gio_hang') }}">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        {% if cart_badge_count > 0 %}
+                        <span class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] leading-[18px] text-center font-bold">{{ cart_badge_count if cart_badge_count < 100 else '99+' }}</span>
+                        {% endif %}
+                    </a>
+                    {% if khachhang %}
+                    <details class="relative">
+                        <summary class="list-none px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">account_circle</span>
+                            <span>{{ khachhang.HoTen if khachhang.HoTen else khachhang.Email }}</span>
+                            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                        </summary>
+                        <div class="absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50">
+                            <a class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50" href="{{ url_for('user.thong_tin') }}">Thông tin tài khoản</a>
+                            <a class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50" href="{{ url_for('user.don_hang_cua_toi') }}">Đơn hàng của tôi</a>
+                            <a class="block px-4 py-2 text-sm text-rose-600 hover:bg-rose-50" href="{{ url_for('user.logout') }}">Đăng xuất</a>
+                        </div>
+                    </details>
+                    {% else %}
+                    <a class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold hover:text-blue-600 transition-colors" href="{{ url_for('user.login') }}">
+                        Đăng nhập
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section class="relative rounded-3xl overflow-hidden mb-10 border border-slate-200 shadow-sm">
+                <img
+                    src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=1800"
+                    alt="Bộ sưu tập giày WEBGIAYDA"
+                    class="w-full h-[360px] md:h-[440px] object-cover"
+                >
+                <div class="absolute inset-0 bg-gradient-to-r from-slate-900/75 via-slate-900/45 to-transparent"></div>
+                <div class="absolute inset-0 p-8 md:p-12 flex flex-col justify-end">
+                    <p class="text-blue-200 text-sm font-semibold tracking-wide uppercase">Về chúng tôi</p>
+                    <h1 class="text-white text-3xl md:text-5xl font-black mt-2">Giới thiệu WEBGIAYDA</h1>
+                    <p class="text-slate-200 mt-3 max-w-2xl leading-7">
+                        Nền tảng mua sắm giày trực tuyến hiện đại, uy tín và tiện lợi, tập trung vào trải nghiệm đẹp mắt,
+                        thông tin minh bạch và quy trình đặt hàng dễ sử dụng.
+                    </p>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 lg:col-span-2">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-3">1. Giới thiệu chung</h2>
+                    <p class="text-slate-600 leading-8">
+                        WEBGIAYDA được xây dựng nhằm cung cấp các sản phẩm giày thời trang chất lượng cao với nhiều mẫu mã đa dạng,
+                        phù hợp nhiều phong cách khác nhau. Website phục vụ khách hàng yêu thích mua sắm trực tuyến, mong muốn trải nghiệm
+                        nhanh chóng, dễ sử dụng và minh bạch thông tin sản phẩm.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1000" alt="Giày da nam cao cấp" class="rounded-xl h-48 w-full object-cover">
+                        <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=1000" alt="Bộ sưu tập giày da thời trang" class="rounded-xl h-48 w-full object-cover">
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">2. Mục tiêu / Sứ mệnh</h3>
+                    <ul class="space-y-2 text-slate-600 text-sm">
+                        <li>• Cung cấp sản phẩm chất lượng</li>
+                        <li>• Giá cả hợp lý, cạnh tranh</li>
+                        <li>• Dịch vụ hỗ trợ tận tâm</li>
+                        <li>• Mua sắm trực tuyến tiện lợi</li>
+                    </ul>
+                    <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=900" alt="Giày da phong cách hiện đại" class="mt-4 rounded-xl h-40 w-full object-cover">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">3. Sản phẩm / Dịch vụ cung cấp</h3>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>• Giày thể thao</li>
+                        <li>• Giày nam</li>
+                        <li>• Giày nữ</li>
+                        <li>• Giày thời trang</li>
+                        <li>• Giỏ hàng, đặt hàng và theo dõi đơn hàng trực tuyến</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">4. Điểm nổi bật</h3>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>• Sản phẩm chính hãng, hình ảnh rõ ràng</li>
+                        <li>• Danh mục đa dạng, cập nhật liên tục</li>
+                        <li>• Giá tốt, nhiều chương trình ưu đãi</li>
+                        <li>• Quy trình mua hàng nhanh, dễ dùng</li>
+                        <li>• Hỗ trợ khách hàng kịp thời</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">5. Thông tin liên hệ</h3>
+                    <div class="space-y-2 text-slate-600">
+                        <p><span class="font-semibold">Email:</span> contact@webgiayda.com</p>
+                        <p><span class="font-semibold">Điện thoại:</span> 1900 6789 - 0987 654 321</p>
+                        <p><span class="font-semibold">Địa chỉ:</span> 123 Đường Lê Lợi, Quận 1, TP. Hồ Chí Minh</p>
+                        <p><span class="font-semibold">Mạng xã hội:</span> Facebook / Zalo / Instagram</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=1200" alt="Cửa hàng giày da WEBGIAYDA" class="mt-4 rounded-xl h-44 w-full object-cover">
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">6. Thông tin project</h3>
+                    <p class="text-slate-600 leading-7">
+                        Website được phát triển như một hệ thống thương mại điện tử hoàn chỉnh, tập trung vào trải nghiệm người dùng,
+                        quản lý sản phẩm, đơn hàng và tương tác khách hàng trên cùng một nền tảng.
+                    </p>
+                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=1200" alt="Quy trình đóng gói giày da" class="mt-4 rounded-xl h-44 w-full object-cover">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-3">Tóm tắt</h3>
+                <p class="text-slate-600 leading-8">
+                    WEBGIAYDA hướng đến việc mang lại trải nghiệm mua giày trực tuyến chuyên nghiệp và đáng tin cậy. Chúng tôi không chỉ cung cấp
+                    sản phẩm chất lượng, giá hợp lý mà còn liên tục cải thiện dịch vụ để khách hàng có thể tìm kiếm, đặt hàng và theo dõi đơn hàng
+                    một cách đơn giản, nhanh chóng và hiệu quả.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    {% include 'user/_footer.html' %}
+</body>
+</html>

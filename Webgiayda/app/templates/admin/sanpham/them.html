@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Thêm sản phẩm - WEBGIAYDA</title>
+	<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					colors: {
+						primary: '#2d9feb',
+						'background-light': '#f8fafc'
+					},
+					fontFamily: {
+						display: ['Manrope', 'sans-serif']
+					}
+				}
+			}
+		}
+	</script>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="bg-background-light font-display text-slate-900 min-h-screen">
+<div class="flex min-h-screen">
+	<aside class="sidebar-glass w-72 flex-shrink-0 h-screen sticky top-0 flex flex-col">
+		<div class="p-8">
+			<div class="flex items-center gap-3">
+<div class="size-10 bg-primary flex items-center justify-center rounded-xl shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-white">architecture</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold tracking-tight text-slate-800">WEBGIAYDA</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Admin Luxury Suite</p>
+</div>
+</div>
+			<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Admin Luxury Suite</p>
+		</div>
+		<nav class="flex-1 overflow-y-auto px-4 pb-8 space-y-1 custom-scrollbar">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-semibold">Bảng điều khiển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-md shadow-primary/20" href="/admin/sanpham/danhsach">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-semibold">Quản lý Sản phẩm</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhmuc/danhsach">
+                <span class="material-symbols-outlined">category</span>
+                <span class="text-sm font-semibold">Quản lý Danh mục</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tonkho/danhsach">
+                <span class="material-symbols-outlined">warehouse</span>
+                <span class="text-sm font-semibold">Quản lý Tồn kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/nhapkho/danhsach">
+                <span class="material-symbols-outlined">input</span>
+                <span class="text-sm font-semibold">Quản lý Nhập kho</span>
+            </a>
+                    <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/donhang/danhsach">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-semibold">Quản lý Đơn hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khachhang/danhsach">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-semibold">Quản lý Khách hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khuyenmai/danhsach">
+                <span class="material-symbols-outlined">local_offer</span>
+                <span class="text-sm font-semibold">Quản lý Khuyến mãi</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/vanchuyen/danhsach">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span class="text-sm font-semibold">Quản lý Vận chuyển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhgia/danhsach">
+                <span class="material-symbols-outlined">star_rate</span>
+                <span class="text-sm font-semibold">Quản lý Đánh giá</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tintuc/danhsach">
+                <span class="material-symbols-outlined">newspaper</span>
+                <span class="text-sm font-semibold">Quản lý Tin tức</span>
+            </a>
+			<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/lienhe/danhsach">
+				<span class="material-symbols-outlined">contact_support</span>
+				<span class="text-sm font-semibold">Quản lý Liên hệ</span>
+			</a>
+        </nav>
+
+		<div class="p-6">
+			<div class="w-full rounded-xl bg-slate-100 text-slate-700 px-4 py-3">
+				<div class="flex items-center gap-2">
+					<span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+					<span class="text-sm font-semibold truncate">{{ admin_username }}</span>
+				</div>
+			</div>
+		</div>
+    </aside>
+
+	<main class="flex-1 p-6 md:p-8 bg-[#f6f8fa]">
+		<div class="max-w-4xl mx-auto glass-card rounded-2xl p-6 md:p-8">
+			<h2 class="text-2xl font-extrabold text-slate-800 mb-1">Thêm sản phẩm</h2>
+			<p class="text-slate-500 text-sm mb-6">Nhập đầy đủ thông tin để tạo sản phẩm mới.</p>
+
+			{% if error %}
+			<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm font-semibold">
+				{{ error }}
+			</div>
+			{% endif %}
+
+			<form method="POST" class="space-y-5">
+				<div>
+					<label class="block text-sm font-semibold mb-2 text-slate-700">Tên sản phẩm</label>
+					<input type="text" name="ten" required value="{{ form_data.ten or '' }}" class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+				</div>
+
+				<div>
+					<label class="block text-sm font-semibold mb-2 text-slate-700">Mô tả</label>
+					<textarea name="mota" rows="4" class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">{{ form_data.mota or '' }}</textarea>
+				</div>
+
+				<div class="grid md:grid-cols-2 gap-4">
+					<div>
+						<label class="block text-sm font-semibold mb-2 text-slate-700">Giá</label>
+						<input type="number" min="1" step="1" name="gia" required value="{{ form_data.gia or '' }}" class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+					</div>
+
+					<div>
+						<label class="block text-sm font-semibold mb-2 text-slate-700">Danh mục</label>
+						<select name="danhmuc" required class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+							<option value="">-- Chọn danh mục --</option>
+							{% for dm in danhmucs %}
+							<option value="{{ dm.DanhMucID }}" {% if form_data.danhmuc and form_data.danhmuc|int == dm.DanhMucID %}selected{% endif %}>
+								{{ dm.TenDanhMuc }}
+							</option>
+							{% endfor %}
+						</select>
+					</div>
+				</div>
+
+				<div>
+					<label class="block text-sm font-semibold mb-2 text-slate-700">URL ảnh chính</label>
+					<input type="url" name="url_anh" value="{{ form_data.url_anh or '' }}" placeholder="https://..." class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">
+				</div>
+
+				<div>
+					<label class="block text-sm font-semibold mb-2 text-slate-700">URL ảnh phụ (mỗi dòng 1 link)</label>
+					<textarea name="url_anh_phu" rows="4" placeholder="https://...&#10;https://..." class="w-full rounded-xl border-slate-200 focus:border-primary focus:ring-primary">{{ form_data.url_anh_phu or '' }}</textarea>
+				</div>
+
+				<div class="pt-2 flex items-center gap-3">
+					<button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-semibold shadow-md shadow-primary/20 hover:brightness-110 transition-all">
+						<span class="material-symbols-outlined text-[20px]">save</span>
+						Lưu sản phẩm
+					</button>
+					<a href="/admin/sanpham/danhsach" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm">
+						<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+						Quay lại
+					</a>
+				</div>
+			</form>
+		</div>
+	</main>
+</div>
+</body>
+</html>
+

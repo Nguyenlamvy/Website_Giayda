@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiểm tra cấu hình AI - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body class="bg-slate-50 min-h-screen">
+    <div class="max-w-5xl mx-auto px-6 py-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h1 class="text-2xl font-extrabold text-slate-800">Kiểm tra cấu hình AI Chatbot</h1>
+                <p class="text-sm text-slate-500">Tài khoản: {{ admin_username }}</p>
+            </div>
+            <a href="{{ url_for('admin.dashboard') }}" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold hover:bg-slate-100">Quay lại Dashboard</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Trạng thái tổng</p>
+                <p class="mt-2 text-lg font-bold {% if status.is_ready %}text-emerald-600{% else %}text-amber-600{% endif %}">
+                    {% if status.is_ready %}Sẵn sàng{% else %}Chưa sẵn sàng{% endif %}
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Provider thực tế</p>
+                <p class="mt-2 text-lg font-bold text-slate-800">{{ status.provider_selected }}</p>
+                <p class="text-xs text-slate-500">Cấu hình: {{ status.provider }}</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-6">
+            <h2 class="text-lg font-bold text-slate-800 mb-4">Biến môi trường chính</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"><span class="font-semibold">CHATBOT_EXTERNAL_ENABLED:</span> {{ '1 (ON)' if status.enabled else '0 (OFF)' }}</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"><span class="font-semibold">CHATBOT_EXTERNAL_MODE:</span> {{ status.mode or '-' }}</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"><span class="font-semibold">MODEL HIỆU LỰC:</span> {{ status.model or '(tự chọn theo provider)' }}</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"><span class="font-semibold">CHATBOT_API_URL:</span> {{ status.api_url or '(mặc định theo provider)' }}</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"><span class="font-semibold">CHATBOT_API_MODEL (override):</span> {{ status.generic_model or '(không đặt)' }}</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"><span class="font-semibold">GROQ_API_KEY:</span> {{ status.groq_key_masked or '(trống)' }}</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"><span class="font-semibold">CHATBOT_LOG_ENABLED:</span> {{ '1 (ON)' if status.log_enabled else '0 (OFF)' }}</div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"><span class="font-semibold">CHATBOT_LOG_FILE:</span> {{ status.log_file }}</div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <h2 class="text-lg font-bold text-slate-800 mb-3">Chẩn đoán nhanh</h2>
+            {% if status.issues %}
+                <ul class="space-y-2">
+                    {% for issue in status.issues %}
+                    <li class="px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm">{{ issue }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+                    Cấu hình chatbot external đã đầy đủ. Nếu vẫn lỗi, kiểm tra quota/tình trạng API provider.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

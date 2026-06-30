@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đánh giá - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2d9feb'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-slate-50">
+    <aside class="fixed top-0 left-0 h-screen w-72 bg-white/80 backdrop-blur-xl border-r border-slate-200 shadow-2xl z-50">
+        <div class="p-6 border-b border-slate-200">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <span class="material-symbols-outlined text-white text-2xl">architecture</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-slate-800">WEBGIAYDA</h1>
+                    <p class="text-xs text-slate-500 font-semibold">Admin Dashboard</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="p-4 space-y-1 overflow-y-auto h-[calc(100vh-180px)]">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-semibold">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/sanpham/danhsach">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-semibold">Quản lý Sản phẩm</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhmuc/danhsach">
+                <span class="material-symbols-outlined">category</span>
+                <span class="text-sm font-semibold">Quản lý Danh mục</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tonkho/danhsach">
+                <span class="material-symbols-outlined">warehouse</span>
+                <span class="text-sm font-semibold">Quản lý Tồn kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/nhapkho/danhsach">
+                <span class="material-symbols-outlined">input</span>
+                <span class="text-sm font-semibold">Quản lý Nhập kho</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/donhang/danhsach">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="text-sm font-semibold">Quản lý Đơn hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khachhang/danhsach">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-semibold">Quản lý Khách hàng</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khuyenmai/danhsach">
+                <span class="material-symbols-outlined">local_offer</span>
+                <span class="text-sm font-semibold">Quản lý Khuyến mãi</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/vanchuyen/danhsach">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span class="text-sm font-semibold">Quản lý Vận chuyển</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-md shadow-primary/20" href="/admin/danhgia/danhsach">
+                <span class="material-symbols-outlined">star_rate</span>
+                <span class="text-sm font-semibold">Quản lý Đánh giá</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tintuc/danhsach">
+                <span class="material-symbols-outlined">newspaper</span>
+                <span class="text-sm font-semibold">Quản lý Tin tức</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/lienhe/danhsach">
+                <span class="material-symbols-outlined">contact_support</span>
+                <span class="text-sm font-semibold">Quản lý Liên hệ</span>
+            </a>
+        </nav>
+
+        <div class="p-6">
+            <div class="w-full rounded-xl bg-slate-100 text-slate-700 px-4 py-3">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                    <span class="text-sm font-semibold truncate">{{ admin_username }}</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="ml-72 min-h-screen">
+        <div class="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200 shadow-sm">
+            <div class="px-8 py-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-black text-slate-800">Quản lý Đánh giá</h2>
+                        <p class="text-sm text-slate-500 mt-1 font-medium">Theo dõi và quản lý phản hồi của khách hàng</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 space-y-6">
+            <!-- Statistics Cards -->
+            {% if stats %}
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase opacity-90">Tổng đánh giá</span>
+                        <span class="material-symbols-outlined text-3xl opacity-50">rate_review</span>
+                    </div>
+                    <p class="text-4xl font-black">{{ stats.TongDanhGia or 0 }}</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-amber-400 to-yellow-500 rounded-2xl p-6 text-white shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase opacity-90">Điểm TB</span>
+                        <span class="material-symbols-outlined text-3xl opacity-50">star</span>
+                    </div>
+                    <p class="text-4xl font-black">{{ "%.1f"|format(stats.DiemTrungBinh) if stats.DiemTrungBinh else '0.0' }}/5</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase text-slate-500">5 sao</span>
+                        <div class="flex gap-0.5">
+                            {% for i in range(5) %}
+                            <span class="material-symbols-outlined text-yellow-400 text-sm">star</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <p class="text-3xl font-black text-slate-800">{{ stats.So5Sao or 0 }}</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase text-slate-500">4 sao</span>
+                        <div class="flex gap-0.5">
+                            {% for i in range(4) %}
+                            <span class="material-symbols-outlined text-yellow-400 text-sm">star</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <p class="text-3xl font-black text-slate-800">{{ stats.So4Sao or 0 }}</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase text-slate-500">≤3 sao</span>
+                        <div class="flex gap-0.5">
+                            {% for i in range(3) %}
+                            <span class="material-symbols-outlined text-yellow-400 text-sm">star</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <p class="text-3xl font-black text-slate-800">{{ (stats.So3Sao or 0) + (stats.So2Sao or 0) + (stats.So1Sao or 0) }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Filters -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6">
+                <form method="GET" class="flex flex-wrap gap-4 items-end">
+                    <div class="flex-1 min-w-[200px]">
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Lọc theo số sao</label>
+                        <select name="rating" class="w-full px-4 py-2.5 border-2 border-slate-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none">
+                            <option value="">Tất cả</option>
+                            <option value="5" {% if rating_filter == '5' %}selected{% endif %}>5 sao ⭐⭐⭐⭐⭐</option>
+                            <option value="4" {% if rating_filter == '4' %}selected{% endif %}>4 sao ⭐⭐⭐⭐</option>
+                            <option value="3" {% if rating_filter == '3' %}selected{% endif %}>3 sao ⭐⭐⭐</option>
+                            <option value="2" {% if rating_filter == '2' %}selected{% endif %}>2 sao ⭐⭐</option>
+                            <option value="1" {% if rating_filter == '1' %}selected{% endif %}>1 sao ⭐</option>
+                        </select>
+                    </div>
+
+                    <div class="flex-1 min-w-[200px]">
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Lọc theo sản phẩm</label>
+                        <select name="product" class="w-full px-4 py-2.5 border-2 border-slate-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none">
+                            <option value="">Tất cả sản phẩm</option>
+                            {% for sp in sanpham_list %}
+                            <option value="{{ sp.SanPhamID }}" {% if product_filter == sp.SanPhamID|string %}selected{% endif %}>{{ sp.TenSanPham }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="flex-1 min-w-[200px]">
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Sắp xếp</label>
+                        <select name="sort" class="w-full px-4 py-2.5 border-2 border-slate-200 rounded-xl focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none">
+                            <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Mới nhất</option>
+                            <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Cũ nhất</option>
+                            <option value="highest" {% if sort_by == 'highest' %}selected{% endif %}>Điểm cao nhất</option>
+                            <option value="lowest" {% if sort_by == 'lowest' %}selected{% endif %}>Điểm thấp nhất</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="px-6 py-2.5 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl transition-all shadow-lg">
+                        Áp dụng
+                    </button>
+
+                    <a href="/admin/danhgia/danhsach" class="px-6 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition-all">
+                        Xóa bộ lọc
+                    </a>
+                </form>
+            </div>
+
+            <!-- Reviews List -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                {% if danhgia_list|length == 0 %}
+                <div class="p-12 text-center">
+                    <span class="material-symbols-outlined text-slate-300 text-6xl">rate_review</span>
+                    <p class="text-slate-500 font-semibold mt-3">Chưa có đánh giá nào</p>
+                </div>
+                {% else %}
+                <div class="divide-y divide-slate-100">
+                    {% for dg in danhgia_list %}
+                    <div class="p-6 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-start gap-6">
+                            <!-- Rating Badge -->
+                            <div class="flex-shrink-0">
+                                <div class="w-20 h-20 bg-gradient-to-br 
+                                    {% if dg.SoSao == 5 %}from-green-400 to-green-600{% elif dg.SoSao == 4 %}from-blue-400 to-blue-600{% elif dg.SoSao == 3 %}from-yellow-400 to-yellow-600{% else %}from-red-400 to-red-600{% endif %}
+                                    rounded-2xl flex flex-col items-center justify-center text-white shadow-lg">
+                                    <span class="text-3xl font-black">{{ dg.SoSao }}</span>
+                                    <div class="flex gap-0.5">
+                                        {% for i in range(dg.SoSao) %}
+                                        <span class="material-symbols-outlined text-xs">star</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Review Content -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div>
+                                        <h3 class="text-xl font-bold text-slate-800 mb-1">{{ dg.TenSanPham }}</h3>
+                                        <div class="flex items-center gap-3 text-sm text-slate-500">
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-base">person</span>
+                                                {{ dg.TenKhachHang }}
+                                            </span>
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-base">calendar_today</span>
+                                                {{ dg.NgayDanhGia.strftime('%d/%m/%Y %H:%M') if dg.NgayDanhGia else '' }}
+                                            </span>
+                                            <span class="px-2 py-1 bg-slate-100 rounded-full text-xs font-semibold">Size {{ dg.GiaTriSize }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {% if dg.NoiDung %}
+                                <div class="bg-slate-50 rounded-xl p-4 mb-4">
+                                    <p class="text-slate-700 leading-relaxed">{{ dg.NoiDung }}</p>
+                                </div>
+                                {% else %}
+                                <p class="text-slate-400 italic mb-4">Khách hàng chưa để lại nhận xét</p>
+                                {% endif %}
+
+                                <div class="flex items-center gap-3">
+                                    <a href="/admin/danhgia/chitiet/{{ dg.DanhGiaID }}" 
+                                       class="inline-flex items-center gap-1 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold rounded-lg transition-all">
+                                        <span class="material-symbols-outlined text-sm">visibility</span>
+                                        Chi tiết
+                                    </a>
+
+                                    <a href="/admin/donhang/chitiet/{{ dg.DonHangID }}" 
+                                       class="inline-flex items-center gap-1 px-4 py-2 bg-slate-500 hover:bg-slate-600 text-white text-sm font-semibold rounded-lg transition-all">
+                                        <span class="material-symbols-outlined text-sm">shopping_cart</span>
+                                        Xem đơn hàng
+                                    </a>
+
+                                    <form method="POST" action="/admin/danhgia/xoa/{{ dg.DanhGiaID }}" 
+                                          onsubmit="return confirm('Bạn có chắc muốn xóa đánh giá này?')" class="inline">
+                                        <button type="submit" 
+                                                class="inline-flex items-center gap-1 px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-semibold rounded-lg transition-all">
+                                            <span class="material-symbols-outlined text-sm">delete</span>
+                                            Xóa
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

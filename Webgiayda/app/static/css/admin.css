@@ -1,0 +1,72 @@
+/* FONT */
+body{
+    font-family: 'Manrope', sans-serif;
+    background:#f6f8fa;
+}
+
+/* GLASS CARD */
+.glass-card{
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(255,255,255,0.4);
+    box-shadow:0 8px 32px rgba(31,38,135,0.05);
+}
+
+/* SIDEBAR */
+.sidebar-glass{
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(20px);
+    border-right:1px solid rgba(255,255,255,0.5);
+}
+
+/* STATUS BADGE */
+.status-badge{
+    padding:4px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:600;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#f1f5f9;
+    padding:12px;
+    font-size:13px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+/* BUTTON */
+.btn{
+    padding:6px 12px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+.btn-edit{
+    background:#2d9feb;
+    color:white;
+}
+
+.btn-delete{
+    background:#ef4444;
+    color:white;
+}
+
+/* SCROLLBAR */
+.custom-scrollbar::-webkit-scrollbar{
+    width:6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb{
+    background:#cbd5e1;
+    border-radius:10px;
+}

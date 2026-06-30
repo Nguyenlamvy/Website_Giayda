@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - WEBGIAYDA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/material-symbols@latest/outlined.css" rel="stylesheet"/>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 overflow-x-hidden">
+    <div class="fixed inset-0 -z-20 bg-[radial-gradient(circle_at_18%_18%,rgba(59,130,246,.5),transparent_33%),radial-gradient(circle_at_80%_12%,rgba(34,211,238,.3),transparent_30%),linear-gradient(140deg,#020617,#0b1120_45%,#111827)]"></div>
+    <div class="fixed -top-16 -left-16 size-72 rounded-full bg-blue-500/30 blur-3xl animate-pulse -z-10"></div>
+    <div class="fixed -bottom-20 -right-14 size-80 rounded-full bg-cyan-400/20 blur-3xl animate-pulse -z-10"></div>
+
+    <a href="/trang-chu" class="ui-back-link fixed top-5 left-5 z-50">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Về trang chủ
+    </a>
+
+    <div class="min-h-screen w-full flex items-center justify-center px-4 py-8 md:px-8">
+    <div class="w-full max-w-7xl grid grid-cols-1 xl:grid-cols-5 gap-6 items-stretch">
+        <div class="ui-reveal xl:col-span-3 bg-white/95 text-slate-900 border border-white/50 rounded-3xl p-7 md:p-10 shadow-2xl shadow-blue-900/20 backdrop-blur">
+        <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-blue-600 text-3xl">architecture</span>
+            <span class="text-xl font-black tracking-tight">WEBGIAYDA</span>
+        </div>
+        <h1 class="text-3xl font-black text-slate-800 mb-2">Đăng ký tài khoản</h1>
+        <p class="text-slate-500 mb-6">Tạo tài khoản để lưu thông tin mua hàng, theo dõi trạng thái đơn và nhận ưu đãi mới nhất.</p>
+
+        {% if error %}
+        <div class="mb-4 rounded-xl bg-red-50 text-red-700 border border-red-200 px-4 py-3 text-sm">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/dang-ky" class="space-y-4">
+            <input type="hidden" name="next" value="{{ next_url }}">
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Họ tên *</label>
+                <input type="text" name="ho_ten" value="{{ form_data.ho_ten if form_data else '' }}" required class="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Email *</label>
+                <input type="email" name="email" value="{{ form_data.email if form_data else '' }}" required class="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all" placeholder="you@gmail.com">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Mật khẩu *</label>
+                    <div class="relative">
+                        <input id="registerPasswordInput" type="password" name="mat_khau" required class="w-full px-4 py-3 pr-12 border border-slate-200 rounded-xl bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all">
+                        <button id="toggleRegisterPasswordBtn" type="button" class="absolute inset-y-0 right-0 px-3 text-slate-500 hover:text-slate-700" aria-label="Hiện mật khẩu" aria-pressed="false">
+                            <span id="toggleRegisterPasswordIcon" class="material-symbols-outlined text-[20px]">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Xác nhận mật khẩu *</label>
+                    <div class="relative">
+                        <input id="confirmPasswordInput" type="password" name="xac_nhan" required class="w-full px-4 py-3 pr-12 border border-slate-200 rounded-xl bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all">
+                        <button id="toggleConfirmPasswordBtn" type="button" class="absolute inset-y-0 right-0 px-3 text-slate-500 hover:text-slate-700" aria-label="Hiện mật khẩu" aria-pressed="false">
+                            <span id="toggleConfirmPasswordIcon" class="material-symbols-outlined text-[20px]">visibility</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Điện thoại *</label>
+                    <input type="text" name="dien_thoai" value="{{ form_data.dien_thoai if form_data else '' }}" required class="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all" placeholder="0xxxxxxxxx">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Ngày sinh</label>
+                    <input type="date" name="ngay_sinh" value="{{ form_data.ngay_sinh if form_data else '' }}" class="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Địa chỉ</label>
+                <input type="text" name="dia_chi" value="{{ form_data.dia_chi if form_data else '' }}" class="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all">
+            </div>
+            <button type="submit" class="ui-btn-primary w-full">Đăng ký tài khoản</button>
+        </form>
+
+        <div class="relative my-5">
+            <div class="border-t border-slate-200"></div>
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white px-3 text-xs text-slate-500">hoặc</span>
+        </div>
+
+        {% if google_enabled %}
+        <a href="/dang-nhap/google{% if next_url %}?next={{ next_url }}{% endif %}" class="ui-btn-secondary w-full mb-4">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#FFC107" d="M43.61 20.08H42V20H24v8h11.3C33.65 32.66 29.28 36 24 36c-6.63 0-12-5.37-12-12S17.37 12 24 12c3.06 0 5.84 1.15 7.96 3.04l5.66-5.66C34.11 6.05 29.3 4 24 4C12.95 4 4 12.95 4 24s8.95 20 20 20s20-8.95 20-20c0-1.34-.14-2.65-.39-3.92z"/>
+                <path fill="#FF3D00" d="M6.31 14.69l6.57 4.82C14.65 15.06 18.97 12 24 12c3.06 0 5.84 1.15 7.96 3.04l5.66-5.66C34.11 6.05 29.3 4 24 4C16.32 4 9.66 8.34 6.31 14.69z"/>
+                <path fill="#4CAF50" d="M24 44c5.2 0 9.93-1.99 13.5-5.23l-6.23-5.27C29.2 35.09 26.72 36 24 36c-5.26 0-9.62-3.32-11.26-7.95l-6.52 5.02C9.53 39.56 16.23 44 24 44z"/>
+                <path fill="#1976D2" d="M43.61 20.08H42V20H24v8h11.3c-.79 2.28-2.24 4.24-4.03 5.5l.01-.01l6.23 5.27C37.08 39.06 44 34 44 24c0-1.34-.14-2.65-.39-3.92z"/>
+            </svg>
+            <span>Đăng nhập nhanh bằng Google (Gmail)</span>
+        </a>
+        {% endif %}
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-600">
+            Hệ thống chỉ hỗ trợ Gmail (@gmail.com). Google login sẽ tự tạo tài khoản nếu Gmail chưa tồn tại và được xem là email đã xác minh.
+        </div>
+
+        <p class="text-sm text-slate-600 mt-5 text-center">
+            Đã có tài khoản?
+            <a href="/dang-nhap{% if next_url %}?next={{ next_url }}{% endif %}" class="text-blue-600 font-semibold hover:underline">Đăng nhập</a>
+        </p>
+        </div>
+
+        <div class="ui-reveal hidden xl:block xl:col-span-2 relative overflow-hidden rounded-3xl border border-white/20 shadow-2xl shadow-slate-950/50 min-h-[720px]">
+            <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=1400&q=80" alt="Bộ sưu tập giày da" class="absolute inset-0 w-full h-full object-cover scale-105 hover:scale-110 transition-transform duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/45 to-transparent"></div>
+            <div class="absolute bottom-0 p-8 text-white">
+                <p class="text-sm uppercase tracking-[0.24em] text-cyan-200 mb-2">Join The Club</p>
+                <h2 class="text-3xl font-black leading-tight mb-3">Tạo tài khoản hôm nay,<br/>nhận tư vấn chuẩn gu.</h2>
+                <ul class="space-y-2 text-sm text-slate-200">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-cyan-200">check_circle</span> Theo dõi đơn hàng theo thời gian thực</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-cyan-200">check_circle</span> Lưu thông tin mua hàng nhanh gọn</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-cyan-200">check_circle</span> Nhận ưu đãi và khuyến mãi mới</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    </div>
+{% include 'user/_ui_effects.html' %}
+<script>
+    (function () {
+        function attachPasswordToggle(inputId, buttonId, iconId) {
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(buttonId);
+            const icon = document.getElementById(iconId);
+
+            if (!input || !button || !icon) return;
+
+            button.addEventListener('click', function () {
+                const isPassword = input.type === 'password';
+                input.type = isPassword ? 'text' : 'password';
+                icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+                button.setAttribute('aria-label', isPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+                button.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+            });
+        }
+
+        attachPasswordToggle('registerPasswordInput', 'toggleRegisterPasswordBtn', 'toggleRegisterPasswordIcon');
+        attachPasswordToggle('confirmPasswordInput', 'toggleConfirmPasswordBtn', 'toggleConfirmPasswordIcon');
+    })();
+</script>
+</body>
+</html>

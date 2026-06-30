@@ -1,0 +1,531 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WEBGIAYDA - Hệ thống Quản trị Cao cấp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2d9feb",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#111b21",
+                        "glass": "rgba(255, 255, 255, 0.7)",
+                        "pastel-blue": "#e0f2fe",
+                        "pastel-cream": "#fffbeb",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="sidebar-glass w-72 flex-shrink-0 h-full flex flex-col z-50">
+<div class="p-8">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary flex items-center justify-center rounded-xl shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-white">architecture</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold tracking-tight text-slate-800">WEBGIAYDA</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Admin Luxury Suite</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-4 pb-8 space-y-1 custom-scrollbar">
+<div class="mb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Chung</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-md shadow-primary/20 transition-all" href="{{ url_for('admin.dashboard', chat_range=selected_chat_range) }}">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-semibold">Bảng điều khiển</span>
+</a>
+<div class="mt-6 mb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Cửa hàng</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/sanpham/danhsach">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-sm font-semibold">Quản lý Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhmuc/danhsach">
+<span class="material-symbols-outlined">category</span>
+<span class="text-sm font-semibold">Quản lý Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tonkho/danhsach">
+<span class="material-symbols-outlined">warehouse</span>
+<span class="text-sm font-semibold">Quản lý Tồn kho</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/nhapkho/danhsach">
+<span class="material-symbols-outlined">input</span>
+<span class="text-sm font-semibold">Quản lý Nhập kho</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/donhang/danhsach">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-sm font-semibold">Quản lý Đơn hàng</span>
+</a>
+<div class="mt-6 mb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Quan hệ</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khachhang/danhsach">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-semibold">Quản lý Khách hàng</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/khuyenmai/danhsach">
+<span class="material-symbols-outlined">local_offer</span>
+<span class="text-sm font-semibold">Quản lý Khuyến mãi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/vanchuyen/danhsach">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-sm font-semibold">Quản lý Vận chuyển</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/danhgia/danhsach">
+<span class="material-symbols-outlined">star_rate</span>
+<span class="text-sm font-semibold">Quản lý Đánh giá</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/tintuc/danhsach">
+<span class="material-symbols-outlined">newspaper</span>
+<span class="text-sm font-semibold">Quản lý Tin tức</span>
+</a><a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 text-slate-600 hover:text-primary transition-all" href="/admin/lienhe/danhsach">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="text-sm font-semibold">Quản lý Liên hệ</span>
+</a>
+</nav>
+<div class="p-6">
+<div class="p-4 rounded-2xl bg-slate-100 flex items-center gap-3 border border-white/50">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">manage_accounts</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-slate-800 truncate">{{ admin_username }}</p>
+<p class="text-xs text-slate-500 truncate">Quản trị viên</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto p-8 bg-[#f6f8fa] relative">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- Header -->
+<header class="flex items-center justify-between mb-10">
+<div>
+<h2 class="text-2xl font-extrabold text-slate-800">Bảng điều khiển</h2>
+<p class="text-slate-500 font-medium">Dữ liệu thực tế từ hệ thống &bull; Hôm nay {{ now }}</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<input id="dashboardSearch" class="pl-11 pr-4 py-2.5 rounded-2xl border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-primary w-64 bg-white/70 backdrop-blur-sm transition-all text-sm outline-none" placeholder="Tìm kiếm hệ thống..." type="text"/>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+</div>
+<a href="/admin/donhang/danhsach" class="size-11 rounded-2xl glass-card flex items-center justify-center text-slate-600 hover:bg-primary/10 hover:text-primary transition-all relative" title="Đơn hàng mới">
+<span class="material-symbols-outlined">notifications</span>
+{% if dang_giao > 0 %}
+<span class="absolute top-2.5 right-2.5 size-2 bg-red-500 rounded-full ring-2 ring-white"></span>
+{% endif %}
+</a>
+<div class="relative" id="settingsMenu">
+<button onclick="document.getElementById('settingsDropdown').classList.toggle('hidden')" class="size-11 rounded-2xl glass-card flex items-center justify-center text-slate-600 hover:bg-primary/10 hover:text-primary transition-all" title="Tùy chỉnh trang">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div id="settingsDropdown" class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden py-1">
+
+    <p class="px-4 pt-3 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Trang dashboard</p>
+    <button onclick="location.reload()" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[18px]">refresh</span> Tải lại dữ liệu
+    </button>
+    <button onclick="window.print()" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[18px]">print</span> In trang
+    </button>
+    <button onclick="copyPageUrl()" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[18px]">content_copy</span> Sao chép đường dẫn
+    </button>
+
+    <hr class="my-1 border-slate-100">
+    <p class="px-4 pt-2 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Giao diện</p>
+    <button onclick="toggleDarkMode()" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[18px]" id="darkModeIcon">dark_mode</span>
+        <span id="darkModeLabel">Chế độ tối</span>
+    </button>
+    <button onclick="toggleFullscreen()" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[18px]">fullscreen</span> Toàn màn hình
+    </button>
+
+    <hr class="my-1 border-slate-100">
+    <p class="px-4 pt-2 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Truy cập nhanh</p>
+    <a href="/admin/donhang/danhsach" class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[18px]">shopping_cart</span> Quản lý đơn hàng
+    </a>
+    <a href="/admin/sanpham/danhsach" class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[18px]">inventory_2</span> Quản lý sản phẩm
+    </a>
+    <a href="/admin/khachhang/danhsach" class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-[18px]">group</span> Quản lý khách hàng
+    </a>
+
+    <hr class="my-1 border-slate-100">
+    <a href="/admin/logout" class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-red-500 hover:bg-red-50 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">logout</span> Đăng xuất
+    </a>
+</div>
+</div>
+</div>
+</header>
+<script>
+(function(){
+    var inp = document.getElementById('dashboardSearch');
+    if (!inp) return;
+    var pages = [
+        { label: 'Sản phẩm', url: '/admin/sanpham/danhsach' },
+        { label: 'Danh mục', url: '/admin/danhmuc/danhsach' },
+        { label: 'Tồn kho', url: '/admin/tonkho/danhsach' },
+        { label: 'Nhập kho', url: '/admin/nhapkho/danhsach' },
+        { label: 'Đơn hàng', url: '/admin/donhang/danhsach' },
+        { label: 'Khách hàng', url: '/admin/khachhang/danhsach' },
+        { label: 'Khuyến mãi', url: '/admin/khuyenmai/danhsach' },
+        { label: 'Vận chuyển', url: '/admin/vanchuyen/danhsach' },
+        { label: 'Đánh giá', url: '/admin/danhgia/danhsach' },
+        { label: 'Tin tức', url: '/admin/tintuc/danhsach' },
+        { label: 'Liên hệ', url: '/admin/lienhe/danhsach' },
+        { label: 'Bảng điều khiển', url: '{{ url_for("admin.dashboard", chat_range=selected_chat_range) }}' },
+    ];
+    var dropdown = document.createElement('div');
+    dropdown.className = 'absolute left-0 top-full mt-2 w-full bg-white rounded-xl shadow-xl border border-slate-200 z-50 overflow-hidden hidden';
+    inp.parentElement.style.position = 'relative';
+    inp.parentElement.appendChild(dropdown);
+
+    inp.addEventListener('input', function(){
+        var q = this.value.toLowerCase().trim();
+        dropdown.innerHTML = '';
+        if (!q) { dropdown.classList.add('hidden'); return; }
+        var matches = pages.filter(function(p){ return p.label.toLowerCase().includes(q); });
+        if (matches.length === 0) {
+            dropdown.innerHTML = '<div class="px-4 py-3 text-sm text-slate-400">Không tìm thấy trang nào.</div>';
+        } else {
+            matches.forEach(function(p){
+                var a = document.createElement('a');
+                a.href = p.url;
+                a.className = 'flex items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-primary/10 hover:text-primary transition-colors';
+                a.innerHTML = '<span class="material-symbols-outlined text-[18px] text-slate-400">arrow_forward</span>' + p.label;
+                dropdown.appendChild(a);
+            });
+        }
+        dropdown.classList.remove('hidden');
+    });
+    document.addEventListener('click', function(e){
+        if (!inp.parentElement.contains(e.target)) dropdown.classList.add('hidden');
+        if (!document.getElementById('settingsMenu').contains(e.target)) {
+            document.getElementById('settingsDropdown').classList.add('hidden');
+        }
+    });
+})();
+
+function toggleDarkMode(){
+    var html = document.documentElement;
+    var isDark = html.classList.toggle('dark');
+    localStorage.setItem('adminDark', isDark ? '1' : '0');
+    document.getElementById('darkModeIcon').textContent  = isDark ? 'light_mode' : 'dark_mode';
+    document.getElementById('darkModeLabel').textContent = isDark ? 'Chế độ sáng' : 'Chế độ tối';
+}
+function toggleFullscreen(){
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+}
+function copyPageUrl(){
+    navigator.clipboard.writeText(window.location.href).then(function(){
+        var btn = event.currentTarget.querySelector('span:last-child') || event.currentTarget;
+        var orig = btn.textContent;
+        btn.textContent = 'Đã sao chép!';
+        setTimeout(function(){ btn.textContent = orig; }, 1500);
+    });
+}
+// Restore dark mode on load
+(function(){
+    if (localStorage.getItem('adminDark') === '1') {
+        document.documentElement.classList.add('dark');
+        var icon  = document.getElementById('darkModeIcon');
+        var label = document.getElementById('darkModeLabel');
+        if (icon)  icon.textContent  = 'light_mode';
+        if (label) label.textContent = 'Chế độ sáng';
+    }
+})();
+</script>
+<!-- Top Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<!-- Tổng doanh thu -->
+<div class="glass-card p-6 rounded-2xl">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined font-semibold">payments</span>
+</div>
+<span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded-lg">Thực tế</span>
+</div>
+<p class="text-slate-500 text-sm font-semibold mb-1">Tổng doanh thu</p>
+<h3 class="text-2xl font-extrabold text-slate-800">{{ "{:,.0f}".format(tong_doanh_thu).replace(',', '.') }} đ</h3>
+<p class="text-xs text-slate-400 mt-1">Đơn hàng không bị hủy</p>
+</div>
+<!-- Tổng đơn hàng -->
+<div class="glass-card p-6 rounded-2xl">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+<span class="material-symbols-outlined font-semibold">local_mall</span>
+</div>
+<span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded-lg">Tất cả</span>
+</div>
+<p class="text-slate-500 text-sm font-semibold mb-1">Tổng đơn hàng</p>
+<h3 class="text-2xl font-extrabold text-slate-800">{{ tong_don_hang }}</h3>
+<p class="text-xs text-slate-400 mt-1">Tất cả đơn trong hệ thống</p>
+</div>
+<!-- Tỉ lệ hoàn thành -->
+<div class="glass-card p-6 rounded-2xl">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+<span class="material-symbols-outlined font-semibold">trending_up</span>
+</div>
+<span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded-lg">Hoàn thành</span>
+</div>
+<p class="text-slate-500 text-sm font-semibold mb-1">Tỉ lệ hoàn thành</p>
+<h3 class="text-2xl font-extrabold text-slate-800">{{ ty_le_chuyen_doi }}%</h3>
+<p class="text-xs text-slate-400 mt-1">Đã giao / Tổng đơn không hủy</p>
+</div>
+<!-- Đang giao -->
+<div class="glass-card p-6 rounded-2xl border-l-4 border-l-primary/40">
+<div class="flex justify-between items-start mb-4">
+<div class="size-12 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
+<span class="material-symbols-outlined font-semibold">local_shipping</span>
+</div>
+<span class="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-lg">Đang giao</span>
+</div>
+<p class="text-slate-500 text-sm font-semibold mb-1">Đơn hàng đang giao</p>
+<h3 class="text-2xl font-extrabold text-slate-800">{{ dang_giao }}</h3>
+<p class="text-xs text-slate-400 mt-1">Trạng thái "Đang giao"</p>
+</div>
+</div>
+
+<!-- Chart + Best Sellers -->
+<div class="grid grid-cols-12 gap-8 mb-10">
+<!-- Revenue Chart -->
+<div class="col-span-12 lg:col-span-8 glass-card p-8 rounded-2xl">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-lg font-bold text-slate-800">Biểu đồ doanh thu 6 tháng gần nhất</h3>
+<p class="text-sm text-slate-500">Chỉ tính đơn hàng không bị hủy</p>
+</div>
+</div>
+<div style="height:280px;position:relative;">
+<canvas id="revenueChart"></canvas>
+</div>
+</div>
+<!-- Best Sellers -->
+<div class="col-span-12 lg:col-span-4 glass-card p-8 rounded-2xl flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-800">Sản phẩm bán chạy</h3>
+<a class="text-primary text-xs font-bold hover:underline" href="/admin/sanpham/danhsach">Xem tất cả</a>
+</div>
+{% if san_pham_ban_chay %}
+{% set max_ban = san_pham_ban_chay[0].TongBan %}
+<div class="flex-1 space-y-5">
+{% for sp in san_pham_ban_chay %}
+{% set pct = (sp.TongBan * 100 // max_ban) if max_ban > 0 else 0 %}
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-xl bg-slate-100 overflow-hidden border border-slate-200 flex-shrink-0">
+{% if sp.UrlAnh %}
+<img src="{{ sp.UrlAnh }}" alt="{{ sp.TenSanPham }}" class="w-full h-full object-cover">
+{% else %}
+<div class="w-full h-full flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">inventory_2</span>
+</div>
+{% endif %}
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-bold text-slate-800 truncate">{{ sp.TenSanPham }}</h4>
+<p class="text-xs text-slate-500">{{ sp.TongBan }} lượt bán</p>
+<div class="mt-1 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: {{ pct if pct <= 100 else 100 }}%"></div>
+</div>
+</div>
+<div class="text-right flex-shrink-0">
+<span class="text-xs font-bold text-slate-600">{{ "{:,.0f}".format(sp.Gia).replace(',', '.') }}đ</span>
+</div>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<div class="flex-1 flex items-center justify-center">
+<p class="text-sm text-slate-400">Chưa có dữ liệu bán hàng.</p>
+</div>
+{% endif %}
+</div>
+</div>
+
+<!-- Chatbot Insights -->
+<div id="chatbotInsightsContainer">
+{% include 'admin/_chatbot_insights.html' %}
+</div>
+
+<!-- Recent Orders -->
+<div class="glass-card rounded-2xl overflow-hidden mb-10">
+<div class="p-8 flex items-center justify-between border-b border-white/40">
+<div>
+<h3 class="text-lg font-bold text-slate-800">Đơn hàng mới nhất</h3>
+<p class="text-sm text-slate-500">10 đơn hàng vừa phát sinh</p>
+</div>
+<a href="/admin/donhang/danhsach" class="bg-white px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 shadow-sm hover:shadow-md transition-all">Xem tất cả</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50/50">
+<th class="px-8 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">Mã đơn</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">Khách hàng</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">Ngày đặt</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest">Trạng thái</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest text-right">Tổng tiền</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-400 uppercase tracking-widest text-center">Chi tiết</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/40">
+{% for dh in don_hang_moi %}
+<tr class="hover:bg-white/40 transition-colors">
+<td class="px-8 py-5 text-sm font-bold text-primary">#{{ dh.DonHangID }}</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary">
+{{ (dh.HoTen or 'KH')[:2].upper() }}
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">{{ dh.HoTen }}</p>
+<p class="text-xs text-slate-400">{{ dh.Email }}</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 text-sm text-slate-500">{{ dh.NgayDat.strftime('%d/%m/%Y %H:%M') if dh.NgayDat else '-' }}</td>
+<td class="px-8 py-5">
+{% if dh.TrangThai == 'Đã giao' %}
+<span class="status-badge bg-emerald-100 text-emerald-700">{{ dh.TrangThai }}</span>
+{% elif dh.TrangThai == 'Đã hủy' %}
+<span class="status-badge bg-red-100 text-red-700">{{ dh.TrangThai }}</span>
+{% elif dh.TrangThai == 'Đang giao' %}
+<span class="status-badge bg-blue-100 text-blue-700">{{ dh.TrangThai }}</span>
+{% else %}
+<span class="status-badge bg-amber-100 text-amber-700">{{ dh.TrangThai }}</span>
+{% endif %}
+</td>
+<td class="px-8 py-5 text-sm font-extrabold text-slate-800 text-right">{{ '{:,.0f}'.format(dh.TongTien).replace(',', '.') }}đ</td>
+<td class="px-8 py-5 text-center">
+<a href="/admin/donhang/chitiet/{{ dh.DonHangID }}" class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</a>
+</td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="px-8 py-10 text-center text-slate-400">Chưa có đơn hàng nào.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+
+<script>
+(function(){
+    var labels = {{ chart_months | tojson }};
+    var data   = {{ chart_data   | tojson }};
+    var ctx = document.getElementById('revenueChart');
+    if (!ctx) return;
+    new Chart(ctx.getContext('2d'), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Doanh thu',
+                data: data,
+                borderColor: '#2d9feb',
+                backgroundColor: 'rgba(45,159,235,0.08)',
+                borderWidth: 3,
+                pointBackgroundColor: '#fff',
+                pointBorderColor: '#2d9feb',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function(c) {
+                            return ' ' + c.parsed.y.toLocaleString('vi-VN') + 'đ';
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+                y: {
+                    grid: { color: 'rgba(0,0,0,0.04)' },
+                    ticks: {
+                        font: { size: 11 },
+                        callback: function(v) {
+                            if (v >= 1000000) return (v/1000000).toFixed(1) + 'tr';
+                            if (v >= 1000) return (v/1000).toFixed(0) + 'k';
+                            return v;
+                        }
+                    }
+                }
+            }
+        }
+    });
+})();
+
+(function(){
+    async function refreshChatbotInsights(url){
+        var container = document.getElementById('chatbotInsightsContainer');
+        if (!container || !url) return;
+
+        container.classList.add('opacity-60', 'pointer-events-none');
+        try {
+            var response = await fetch(url, { headers: { 'X-Requested-With': 'fetch' } });
+            if (!response.ok) throw new Error('Failed to load insights');
+            var html = await response.text();
+            container.innerHTML = html;
+        } catch (err) {
+            console.error(err);
+        } finally {
+            container.classList.remove('opacity-60', 'pointer-events-none');
+        }
+    }
+
+    document.addEventListener('click', function(e){
+        var link = e.target.closest('a[data-chat-range]');
+        if (!link) return;
+        e.preventDefault();
+        refreshChatbotInsights(link.getAttribute('data-chat-url'));
+    });
+})();
+</script>
+</main>
+</div>
+<!-- Decoration Gradients -->
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-amber-500/5 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+
+</body></html>
